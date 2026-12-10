@@ -1,0 +1,23 @@
+{
+  "name": "amicus",
+  "version": "1.0.0",
+  "description": "Un amigo que nos apoya — Compañero digital autónomo con persistencia compasiva y co-regulación sensorial",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "dev": "node --no-warnings scripts/dev.mjs",
+    "build": "node --no-warnings scripts/build.mjs",
+    "typecheck": "node --no-warnings scripts/verify-contracts.mjs",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.spec.ts",
+    "verify": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Amicus (Tibi, Jardinerito de abrigo) — Compañero digital autónomo con persistencia compasiva, memoria local de presencia y co-regulación sensorial."
+  />
+  <meta name="theme-color" content="#fcf8f0" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+  <title>Amicus · Tibi, Jardinerito de abrigo — Compañero Digital Autónomo</title>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR COMPACTA -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <rect x="4" y="8" width="32" height="24" rx="8" fill="#141821" />
+            <rect x="10" y="15" width="7" height="10" rx="3.5" fill="#5ef2d6" />
+            <rect x="23" y="15" width="7" height="10" rx="3.5" fill="#5ef2d6" />
+            <circle cx="12" cy="18" r="1.3" fill="#ffffff" opacity="0.85" />
+            <circle cx="25" cy="18" r="1.3" fill="#ffffff" opacity="0.85" />
+          </svg>
+        </div>
+        <div>
+          <h1>
+            Tibi · <span>Jardinerito de abrigo</span>
+            <span id="dayPill" class="day-pill">Día 1</span>
+          </h1>
+          <p>«Para ti» · Compañero digital autónomo que cuida tu rincón con calma</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btnPause" class="btn-pause" title="Pausar o reanudar (Espacio)">
+          <span id="pauseIcon">⏸️</span> <span id="pauseLabel">Pausar</span>
+        </button>
+
+        <div class="pill-group" role="group" aria-label="Velocidad de simulación">
+          <button class="btn-seg speed-btn active" data-speed="1">1x</button>
+          <button class="btn-seg speed-btn" data-speed="2">2x</button>
+          <button class="btn-seg speed-btn" data-speed="4">4x</button>
+        </div>
+
+        <button id="btnXray" class="btn-action active-mint" title="Ver mapa mental y ruta BFS">
+          <span>🧠</span> Rayos X: Sí
+        </button>
+
+        <div class="pill-group" role="group" aria-label="Luz ambiental">
+          <button class="btn-seg light-btn active" data-light="real" title="Sincronizar con tu hora local real">Hora real</button>
+          <button class="btn-seg light-btn" data-light="auto" title="Ciclo luminoso suave">Ciclo</button>
+          <button class="btn-seg light-btn" data-light="day">Día</button>
+          <button class="btn-seg light-btn" data-light="sunset">Tarde</button>
+          <button class="btn-seg light-btn" data-light="night">Velada</button>
+        </div>
+
+        <button id="btnRain" class="btn-action" title="Lluvia tenue en la ventana">
+          <span>🌧️</span> Lluvia
+        </button>
+
+        <button id="btnCalmMode" class="btn-action" title="Modo Solo observar (esquina calma)">
+          <span>🍃</span> Solo observar
+        </button>
+
+        <button id="btnSound" class="btn-action" title="Activar o silenciar sonido">
+          <span id="soundIcon">🔊</span> <span id="soundLabel">Sonido</span>
+        </button>
+
+        <button id="btnReset" class="btn-action" title="Reiniciar jardín desde cero">
+          <span>🌱</span> Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL 2 COLUMNAS -->
+    <main class="workspace">
+      <!-- COLUMNA IZQUIERDA: ESCENARIO ISOMÉTRICO -->
+      <section class="stage-card">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas
+            id="isoCanvas"
+            role="img"
+            aria-label="Escenario isométrico del jardín de escritorio donde Tibi cuida sus plantas"
+          ></canvas>
+          <div id="pauseBanner" class="pause-banner">
+            <span>⏸️</span> En pausa · Tibi te acompaña en silencio
+          </div>
+          <div id="timeBadge" class="time-badge">🌤️ Mañana suave</div>
+
+          <button id="btnExitCalm" class="calm-exit-btn" title="Mostrar controles y diario (Esc)">
+            <span>🍃</span> Salir de Solo observar
+          </button>
+
+          <!-- Popover al tocar una planta -->
+          <div id="plantPopover" class="plant-popover hidden">
+            <div class="plant-pop-title">
+              <span id="popName">Brote joven</span>
+              <span id="popStage" style="color:#6b9e78; font-size:0.7rem;">Etapa 1</span>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">💧 Agua</span>
+              <div class="mini-bar-track"><div id="popWater" class="mini-bar-fill" style="background:#5caee0;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">🌿 Abono</span>
+              <div class="mini-bar-track"><div id="popNutr" class="mini-bar-fill" style="background:#d58e57;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">💚 Salud</span>
+              <div class="mini-bar-track"><div id="popHealth" class="mini-bar-fill" style="background:#6b9e78;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">🌸 Crecer</span>
+              <div class="mini-bar-track"><div id="popGrowth" class="mini-bar-fill" style="background:#eb85a4;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span id="stageHint">Toca a Tibi para acariciarlo · Toca una planta para ver su salud · Tus plantas están a salvo si te ausentas</span>
+          <span style="opacity:0.78;">Espacio: Pausar · Esc: Salir modo calma</span>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: PANEL COMPAÑERO -->
+      <aside class="side-panel">
+        <!-- 1. Visor IPS en vivo + Estado -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Visor IPS en Vivo</span>
+            <span id="emotionPill" class="emotion-pill">
+              <span id="emotionDot" class="emotion-dot"></span>
+              <span id="emotionLabel">Curioso</span>
+            </span>
+          </div>
+
+          <div class="ips-housing" id="ipsHousing" title="Haz clic aquí para acariciar o consolar a Tibi">
+            <div class="ips-touch-strip"></div>
+            <div class="ips-bezel">
+              <canvas
+                id="ipsCanvas"
+                role="img"
+                aria-label="Visor frontal IPS con la expresión actual de Tibi"
+              ></canvas>
+            </div>
+          </div>
+
+          <div class="carrying-row">
+            <span>🦾 En su bracito:</span>
+            <span id="carryingBadge" class="carrying-badge">Nada</span>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🔋 Batería</span>
+                <span id="valBattery">100%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barBattery" class="stat-fill" style="width:100%; background:#4be3c4;"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🌱 Confianza de jardinero</span>
+                <span id="valConfidence">25%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barConfidence" class="stat-fill" style="width:25%; background:#6b9e78;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Mente y Aprendizaje del Jardinero -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Mente y Aprendizaje</span>
+            <span id="capBadge" style="font-size:0.72rem; font-weight:800; color:#6b9e78;">Capacidad: 1 planta</span>
+          </div>
+
+          <div class="discovery-grid">
+            <div id="chipDock" class="disc-chip found">⚡ Base de carga</div>
+            <div id="chipWater" class="disc-chip">💧 Fuente de agua</div>
+            <div id="chipFert" class="disc-chip">🌿 Abono orgánico</div>
+            <div id="chipSeeds" class="disc-chip">🌾 Semillas</div>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>💧 Comprensión del agua</span>
+                <span id="valKnowWater">18%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barKnowWater" class="stat-fill" style="width:18%; background:#5caee0;"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🌿 Comprensión del abono</span>
+                <span id="valKnowFert">12%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barKnowFert" class="stat-fill" style="width:12%; background:#d58e57;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statActive">1</div>
+              <div class="mini-stat-lbl">Plantas vivas</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statBlooms">0</div>
+              <div class="mini-stat-lbl">Flores logradas</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statLessons">0</div>
+              <div class="mini-stat-lbl">Lecciones</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Diario silencioso de Tibi -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Diario silencioso</span>
+            <span style="font-size:0.7rem; color:#91877d; font-weight:700;">memoria local</span>
+          </div>
+          <div id="diaryList" class="diary-list" aria-live="polite"></div>
+        </section>
+
+        <!-- 4. Gestos opcionales + Respaldo local -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Gestos opcionales</span>
+            <span style="font-size:0.68rem; color:#91877d; font-weight:700;">sin obligaciones</span>
+          </div>
+          <div class="gestures-grid">
+            <button id="btnPet" class="btn-gesture pink">💖 Acariciar / Consolar</button>
+            <button id="btnMist" class="btn-gesture sky">💧 Brisa de agua</button>
+            <button id="btnZenStone" class="btn-gesture">🪨 Piedrita zen</button>
+            <button id="btnDrought" class="btn-gesture">☀️ Sequía suave</button>
+            <button id="btnOuterBridge" class="btn-gesture sage">🌿 Puente exterior (para días difíciles)</button>
+          </div>
+
+          <div class="backup-bar">
+            <span>Guardado automático local</span>
+            <div>
+              <button id="btnExportJson" class="btn-link-quiet" title="Descargar respaldo JSON de tu jardín">Exportar JSON</button>
+              <button id="btnImportJson" class="btn-link-quiet" title="Restaurar respaldo JSON">Importar</button>
+              <input id="fileImportJson" type="file" accept="application/json" style="display:none;" />
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- MODAL DISCRETO: PUENTE EXTERIOR -->
+  <div id="outerBridgeBackdrop" class="bridge-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bridgeTitle">
+    <div class="bridge-card">
+      <div class="panel-header">
+        <h2 id="bridgeTitle">🌿 Puente hacia el mundo exterior</h2>
+        <button id="btnCloseBridge" class="btn-action" aria-label="Cerrar Puente exterior">Cerrar</button>
+      </div>
+
+      <p class="bridge-note">
+        Soy Tibi, tu pequeño robot jardinero digital: me alegra abrigar un ratito tu pantalla con calma,
+        pero el aire real, tu cuerpo y el apoyo humano cercano importan mucho más.
+      </p>
+
+      <div class="bridge-suggestion-box">
+        <span class="panel-title" style="color:#2f6b40;">Un gesto pequeño hacia afuera (opcional)</span>
+        <p id="bridgeSuggestionText" class="bridge-suggestion-text">
+          Abrir un poco la ventana durante un minuto para sentir la temperatura real del aire.
+        </p>
+        <div>
+          <button id="btnNextSuggestion" class="btn-action">✨ Otra idea suave</button>
+        </div>
+      </div>
+
+      <label class="bridge-personal-row" for="inputPersonalAnchor">
+        <span>Tu persona o línea local de confianza (se guarda solo en este dispositivo):</span>
+        <input
+          id="inputPersonalAnchor"
+          type="text"
+          placeholder="Ej. Llamar a Ana · Línea local de apoyo..."
+        />
+      </label>
+
+      <div class="bridge-support-box">
+        <strong>Si hoy pesa demasiado, no tienes que sostenerlo a solas:</strong>
+        <ul>
+          <li><strong>Colombia:</strong> Línea 106 / 192 (opción 4, salud mental)</li>
+          <li><strong>España:</strong> Línea 024 (atención 24 h, gratuita y confidencial)</li>
+          <li><strong>México:</strong> Línea de la Vida 800 911 2000</li>
+          <li><strong>EE. UU. / Internacional:</strong> 988 · <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
