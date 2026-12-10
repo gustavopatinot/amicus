@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vectorcito Jardinero — Compañero Digital Autónomo</title>
+  <style>
+    /* ========================================================================
+       ESTÉTICA CÁLIDA, BOTÁNICA Y TERAPÉUTICA (COZY / SIN ESTRIDENCIAS)
+       ======================================================================== */
+    :root {
+      --bg-top: #fcf8f0;
+      --bg-bottom: #f0e6d5;
+      --card-bg: rgba(255, 252, 246, 0.92);
+      --card-border: rgba(196, 166, 132, 0.34);
+      --text-main: #343136;
+      --text-muted: #7b746c;
+      --sage: #6b9e78;
+      --sage-soft: #eaf5ec;
+      --mint: #4be3c4;
+      --mint-soft: #e6faf5;
+      --copper: #d58e57;
+      --terracotta: #d47a5e;
+      --amber: #eab354;
+      --sky: #5caee0;
+      --pink: #eb85a4;
+      --dark-body: #343742;
+      --shadow-soft: 0 12px 32px -14px rgba(68, 52, 36, 0.14);
+      --radius-xl: 22px;
+      --radius-lg: 15px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', 'Quicksand', 'SF Pro Rounded', 'Segoe UI Rounded', ui-rounded, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #fffdf9 0%, var(--bg-top) 48%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---------------- BARRA SUPERIOR COMPACTA ---------------- */
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--dark-body);
+      border: 2px solid rgba(213, 142, 87, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(52, 55, 66, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand h1 span {
+      color: var(--sage);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: #f2eadc;
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 166, 132, 0.34);
+      gap: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .btn-seg {
+      padding: 5px 9px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: transparent;
+      color: #665f58;
+    }
+
+    .btn-seg.active {
+      background: var(--dark-body);
+      color: #6ff5db;
+      box-shadow: 0 2px 7px rgba(52, 55, 66, 0.18);
+    }
+
+    .btn-action {
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid rgba(196, 166, 132, 0.42);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-action:hover {
+      background: #fbf6ee;
+    }
+
+    .btn-action.active-mint {
+      background: var(--mint-soft);
+      color: #137864;
+      border-color: rgba(75, 227, 196, 0.55);
+    }
+
+    .btn-action.active-sage {
+      background: var(--sage-soft);
+      color: #2f6b40;
+      border-color: rgba(107, 158, 120, 0.55);
+    }
+
+    .btn-pause {
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff3e3;
+      color: #ad5f1c;
+      border: 1.5px solid rgba(213, 142, 87, 0.65);
+      box-shadow: 0 4px 10px -4px rgba(213, 142, 87, 0.28);
+    }
+
+    .btn-pause:hover {
+      background: #ffe9ce;
+    }
+
+    .btn-pause.paused {
+      background: var(--dark-body);
+      color: #6ff5db;
+      border-color: var(--dark-body);
+      box-shadow: 0 6px 14px -4px rgba(52, 55, 66, 0.35);
+    }
+
+    /* ---------------- LAYOUT PRINCIPAL 2 COLUMNAS (~68% / ~32%) ---------------- */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(305px, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Columna Izquierda: Escenario Isométrico */
+    .stage-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      min-height: 360px;
+      max-height: 670px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #f5ecdd;
+      border: 1px solid rgba(196, 166, 132, 0.36);
+      cursor: pointer;
+    }
+
+    #isoCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pause-banner {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(45, 48, 58, 0.9);
+      color: #6ff5db;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(25, 28, 36, 0.24);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .pause-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .time-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 252, 246, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(196, 166, 132, 0.38);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #5b544c;
+      pointer-events: none;
+    }
+
+    /* Tooltip suave al tocar una planta */
+    .plant-popover {
+      position: absolute;
+      min-width: 175px;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(196, 166, 132, 0.5);
+      border-radius: 15px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 26px rgba(45, 36, 28, 0.18);
+      font-size: 0.75rem;
+      color: var(--text-main);
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.2s ease;
+    }
+
+    .plant-popover.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .plant-pop-title {
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      color: #655e57;
+    }
+
+    .mini-bar-track {
+      flex: 1;
+      height: 6px;
+      background: #ece3d4;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Columna Derecha: Panel Compañero */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 95px);
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 960px) {
+      .side-panel {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
+    .side-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+    .side-panel::-webkit-scrollbar-thumb {
+      background: rgba(180, 155, 125, 0.35);
+      border-radius: 99px;
+    }
+
+    .panel-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      color: #91877d;
+    }
+
+    .emotion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: var(--mint-soft);
+      color: #137864;
+      border: 1px solid rgba(75, 227, 196, 0.45);
+    }
+
+    .emotion-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+
+    /* Visor IPS frontal en vivo */
+    .ips-housing {
+      background: linear-gradient(180deg, #434652 0%, #2d3039 100%);
+      border-radius: 20px;
+      padding: 9px 11px 11px;
+      border: 2px solid rgba(213, 142, 87, 0.55);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.14), 0 8px 18px -8px rgba(34, 37, 46, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .ips-touch-strip {
+      width: 42px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #c6824d, #ebb27f, #c6824d);
+    }
+
+    .ips-bezel {
+      width: 100%;
+      height: 98px;
+      border-radius: 14px;
+      background: #12151d;
+      border: 2px solid #212530;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75);
+    }
+
+    #ipsCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .carrying-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #faf4ea;
+      border: 1px solid rgba(196, 166, 132, 0.3);
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #5c554e;
+    }
+
+    .carrying-badge {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Barras de estado */
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #5f5851;
+    }
+
+    .stat-track {
+      height: 7px;
+      background: #eee6d8;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Chips de descubrimiento */
+    .discovery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .disc-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 11px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #f3ede2;
+      color: #9b9288;
+      border: 1px dashed rgba(180, 158, 132, 0.45);
+      transition: all 0.3s ease;
+    }
+
+    .disc-chip.found {
+      background: #ebf8f2;
+      color: #1c6b58;
+      border: 1px solid rgba(75, 227, 196, 0.5);
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mini-stat-box {
+      background: #faf5ec;
+      border: 1px solid rgba(196, 166, 132, 0.28);
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .mini-stat-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-stat-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #887f76;
+      margin-top: 2px;
+    }
+
+    /* Diario silencioso */
+    .diary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .diary-item {
+      background: #ffffff;
+      border: 1px solid rgba(196, 166, 132, 0.28);
+      border-left: 3px solid var(--sage);
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #464247;
+      line-height: 1.32;
+    }
+
+    .diary-item.sad {
+      border-left-color: #7ca7d9;
+      background: #f7faff;
+    }
+
+    .diary-item.joy {
+      border-left-color: #eab354;
+      background: #fffdf7;
+    }
+
+    .diary-item.love {
+      border-left-color: #eb85a4;
+      background: #fff8fa;
+    }
+
+    /* Gestos del usuario */
+    .gestures-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-gesture {
+      padding: 8px 9px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #faf5ec;
+      color: var(--text-main);
+      border: 1px solid rgba(196, 166, 132, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-align: center;
+    }
+
+    .btn-gesture:hover {
+      background: #f3eadc;
+    }
+
+    .btn-gesture.pink {
+      background: #fff1f5;
+      color: #ba3d6a;
+      border-color: rgba(235, 133, 164, 0.5);
+    }
+
+    .btn-gesture.sky {
+      background: #eef8fe;
+      color: #216f9e;
+      border-color: rgba(92, 174, 224, 0.5);
+    }
+
+    .btn-gesture.active-zen {
+      background: var(--dark-body);
+      color: #6ff5db;
+      border-color: var(--dark-body);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- BARRA SUPERIOR COMPACTA -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <rect x="4" y="8" width="32" height="24" rx="8" fill="#141821"/>
+            <rect x="10" y="15" width="7" height="10" rx="3.5" fill="#5ef2d6"/>
+            <rect x="23" y="15" width="7" height="10" rx="3.5" fill="#5ef2d6"/>
+            <circle cx="12" cy="18" r="1.3" fill="#ffffff" opacity="0.85"/>
+            <circle cx="25" cy="18" r="1.3" fill="#ffffff" opacity="0.85"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Vectorcito <span>Jardinero</span></h1>
+          <p>Compañero digital autónomo · Aprende a cuidar la vida a su ritmo</p>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button id="btnPause" class="btn-pause" title="Pausar o reanudar (Espacio)">
+          <span id="pauseIcon">⏸️</span> <span id="pauseLabel">Pausar</span>
+        </button>
+
+        <div class="pill-group" role="group" aria-label="Velocidad">
+          <button class="btn-seg speed-btn active" data-speed="1">1x</button>
+          <button class="btn-seg speed-btn" data-speed="2">2x</button>
+          <button class="btn-seg speed-btn" data-speed="4">4x</button>
+        </div>
+
+        <button id="btnXray" class="btn-action active-mint" title="Ver mapa mental y ruta A*">
+          <span>🧠</span> Rayos X: Sí
+        </button>
+
+        <div class="pill-group" role="group" aria-label="Luz ambiental">
+          <button class="btn-seg light-btn active" data-light="auto">Auto</button>
+          <button class="btn-seg light-btn" data-light="day">Día</button>
+          <button class="btn-seg light-btn" data-light="sunset">Tarde</button>
+          <button class="btn-seg light-btn" data-light="night">Noche</button>
+        </div>
+
+        <button id="btnSound" class="btn-action" title="Activar o silenciar sonido">
+          <span id="soundIcon">🔊</span> <span id="soundLabel">Sonido</span>
+        </button>
+
+        <button id="btnReset" class="btn-action" title="Reiniciar jardín desde cero">
+          <span>🌱</span> Reiniciar jardín
+        </button>
+      </div>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL 2 COLUMNAS -->
+    <main class="workspace">
+      <!-- COLUMNA IZQUIERDA: ESCENARIO ISOMÉTRICO -->
+      <section class="stage-card">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="isoCanvas"></canvas>
+          <div id="pauseBanner" class="pause-banner">
+            <span>⏸️</span> En pausa · Vectorcito te observa tranquilo
+          </div>
+          <div id="timeBadge" class="time-badge">🌤️ Mañana suave</div>
+
+          <!-- Popover al tocar una planta -->
+          <div id="plantPopover" class="plant-popover hidden">
+            <div class="plant-pop-title">
+              <span id="popName">Brote joven</span>
+              <span id="popStage" style="color:#6b9e78; font-size:0.7rem;">Etapa 1</span>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">💧 Agua</span>
+              <div class="mini-bar-track"><div id="popWater" class="mini-bar-fill" style="background:#5caee0;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">🌿 Abono</span>
+              <div class="mini-bar-track"><div id="popNutr" class="mini-bar-fill" style="background:#d58e57;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">💚 Salud</span>
+              <div class="mini-bar-track"><div id="popHealth" class="mini-bar-fill" style="background:#6b9e78;"></div></div>
+            </div>
+            <div class="mini-bar-row">
+              <span style="width:46px;">🌸 Crecer</span>
+              <div class="mini-bar-track"><div id="popGrowth" class="mini-bar-fill" style="background:#eb85a4;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer">
+          <span id="stageHint">Toca a Vectorcito para acariciarlo o consolarlo · Toca una planta para ver su salud</span>
+          <span style="opacity:0.78;">Espacio: Pausar / Reanudar</span>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: PANEL COMPAÑERO -->
+      <aside class="side-panel">
+        <!-- 1. Visor IPS en vivo + Estado -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Visor IPS en Vivo</span>
+            <span id="emotionPill" class="emotion-pill">
+              <span id="emotionDot" class="emotion-dot"></span>
+              <span id="emotionLabel">Curioso</span>
+            </span>
+          </div>
+
+          <div class="ips-housing" id="ipsHousing" title="Haz clic aquí para acariciar o consolar a Vectorcito">
+            <div class="ips-touch-strip"></div>
+            <div class="ips-bezel">
+              <canvas id="ipsCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="carrying-row">
+            <span>🦾 En su bracito:</span>
+            <span id="carryingBadge" class="carrying-badge">Nada</span>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🔋 Batería</span>
+                <span id="valBattery">100%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barBattery" class="stat-fill" style="width:100%; background:#4be3c4;"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🌱 Confianza de jardinero</span>
+                <span id="valConfidence">25%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barConfidence" class="stat-fill" style="width:25%; background:#6b9e78;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Mente y Aprendizaje del Jardinero -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Mente y Aprendizaje</span>
+            <span id="capBadge" style="font-size:0.72rem; font-weight:800; color:#6b9e78;">Capacidad: 1 planta</span>
+          </div>
+
+          <div class="discovery-grid">
+            <div id="chipDock" class="disc-chip found">⚡ Base de carga</div>
+            <div id="chipWater" class="disc-chip">💧 Fuente de agua</div>
+            <div id="chipFert" class="disc-chip">🌿 Abono orgánico</div>
+            <div id="chipSeeds" class="disc-chip">🌾 Semillas</div>
+          </div>
+
+          <div class="stat-list">
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>💧 Comprensión del agua</span>
+                <span id="valKnowWater">18%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barKnowWater" class="stat-fill" style="width:18%; background:#5caee0;"></div>
+              </div>
+            </div>
+
+            <div class="stat-row">
+              <div class="stat-meta">
+                <span>🌿 Comprensión del abono</span>
+                <span id="valKnowFert">12%</span>
+              </div>
+              <div class="stat-track">
+                <div id="barKnowFert" class="stat-fill" style="width:12%; background:#d58e57;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statActive">1</div>
+              <div class="mini-stat-lbl">Plantas vivas</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statBlooms">0</div>
+              <div class="mini-stat-lbl">Flores logradas</div>
+            </div>
+            <div class="mini-stat-box">
+              <div class="mini-stat-val" id="statLessons">0</div>
+              <div class="mini-stat-lbl">Lecciones</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Diario silencioso de Vectorcito -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Diario silencioso</span>
+            <span style="font-size:0.7rem; color:#91877d; font-weight:700;">pensamientos</span>
+          </div>
+          <div id="diaryList" class="diary-list"></div>
+        </section>
+
+        <!-- 4. Gestos del usuario (sin obligaciones) -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">Gestos opcionales</span>
+            <span style="font-size:0.68rem; color:#91877d; font-weight:700;">sin obligaciones</span>
+          </div>
+          <div class="gestures-grid">
+            <button id="btnPet" class="btn-gesture pink">💖 Acariciar / Consolar</button>
+            <button id="btnMist" class="btn-gesture sky">💧 Brisa de agua</button>
+            <button id="btnZenStone" class="btn-gesture">🪨 Piedrita zen</button>
+            <button id="btnDrought" class="btn-gesture">☀️ Sequía suave</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * VECTORCITO JARDINERO — COMPAÑERO DIGITAL AUTÓNOMO (HTML5 Canvas + Web Audio)
+     * ============================================================================
+     */
+
+    // ============================================================================
+    // 1. AUDIO TERAPÉUTICO SINTETIZADO (Web Audio API puro)
+    // ============================================================================
+    class CozyAudio {
+      constructor() {
+        this.ctx = null;
+        this.enabled = true;
+        this.motorOsc = null;
+        this.motorGain = null;
+      }
+
+      unlock() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+            this.initMotorHum();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      initMotorHum() {
+        if (!this.ctx || this.motorOsc) return;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = 88;
+        filter.type = 'lowpass';
+        filter.frequency.value = 230;
+        gain.gain.value = 0;
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        this.motorOsc = osc;
+        this.motorGain = gain;
+      }
+
+      updateMotorHum(linearSpeed, angularSpeed) {
+        if (!this.ctx || !this.motorGain || !this.motorOsc) return;
+        const now = this.ctx.currentTime;
+        if (!this.enabled) {
+          this.motorGain.gain.setTargetAtTime(0, now, 0.05);
+          return;
+        }
+        const activity = Math.min(1, Math.abs(linearSpeed) * 0.48 + Math.abs(angularSpeed) * 0.18);
+        const targetGain = activity > 0.04 ? 0.014 * activity : 0;
+        const targetFreq = 82 + Math.abs(linearSpeed) * 28 + Math.abs(angularSpeed) * 16;
+        this.motorGain.gain.setTargetAtTime(targetGain, now, 0.06);
+        this.motorOsc.frequency.setTargetAtTime(targetFreq, now, 0.06);
+      }
+
+      // Arpegio pentatónico cristalino al descubrir o florecer
+      playDiscover() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          const t = now + i * 0.075;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.055, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.25);
+        });
+      }
+
+      // Gotitas cálidas al regar
+      playWaterDrops() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [680, 820, 740].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          const t = now + i * 0.1;
+          osc.frequency.setValueAtTime(f * 0.85, t);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.25, t + 0.06);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.06, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.12);
+        });
+      }
+
+      // Crujido suave de tierra / abono
+      playFertilize() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const bufSize = Math.floor(this.ctx.sampleRate * 0.18);
+        const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.45));
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 650;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.065, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
+        src.start(now);
+      }
+
+      // Suspiro descendente en tono menor suave al entristecerse
+      playSadSigh() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [440, 392, 329.63].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          const t = now + i * 0.18;
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(f * 0.94, t + 0.22);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.055, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.32);
+        });
+      }
+
+      // Ronroneo dulce al acariciar o consolar
+      playPurr() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [440, 554.37, 659.25, 880].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          const t = now + i * 0.065;
+          osc.frequency.setValueAtTime(f, t);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.04, t + 0.05);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.065, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(g); g.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.15);
+        });
+      }
+
+      // Pequeño bip cálido
+      playSoftChirp() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(490, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.05, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(g); g.connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.11);
+      }
+    }
+
+    // ============================================================================
+    // 2. UTILIDADES Y RENDERIZADOR DE LAS 14 EXPRESIONES DE VECTORCITO
+    // ============================================================================
+    const DIRS = [
+      { dx: 1, dy: 0 },
+      { dx: 0, dy: 1 },
+      { dx: -1, dy: 0 },
+      { dx: 0, dy: -1 }
+    ];
+
+    const SPECIES = [
+      { id: 'daisy', name: 'Margarita crema', petal: '#fff9e6', center: '#f2c14e' },
+      { id: 'tulip', name: 'Tulipán coral', petal: '#f28b78', center: '#ffd166' },
+      { id: 'bell', name: 'Campanilla lavanda', petal: '#b8a4e8', center: '#f7e58d' },
+      { id: 'sakura', name: 'Flor de cerezo', petal: '#f9bfd0', center: '#f6d57a' }
+    ];
+
+    const STAGE_NAMES = ['Semilla', 'Brote', 'Joven', 'Capullo', 'Flor'];
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function lerpColor(hexA, hexB, t) {
+      const a = parseInt(hexA.slice(1), 16);
+      const b = parseInt(hexB.slice(1), 16);
+      const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+      const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+      const bl = Math.round(lerp(a & 255, b & 255, t));
+      return `rgb(${r},${g},${bl})`;
+    }
+
+    function shortestAngleDiff(from, to) {
+      return ((to - from + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function drawMiniHeart(ctx, x, y, s) {
+      ctx.beginPath();
+      ctx.moveTo(x, y + s * 0.55);
+      ctx.bezierCurveTo(x - s * 1.25, y - s * 0.45, x - s * 0.65, y - s * 1.35, x, y - s * 0.5);
+      ctx.bezierCurveTo(x + s * 0.65, y - s * 1.35, x + s * 1.25, y - s * 0.45, x, y + s * 0.55);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawSparkleStar(ctx, x, y, r) {
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const ang = (i * Math.PI) / 4;
+        const rad = i % 2 === 0 ? r : r * 0.36;
+        const px = x + Math.cos(ang) * rad;
+        const py = y + Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /**
+     * Renderiza las 14 expresiones faciales de Vectorcito en cualquier escala
+     * (tanto en el robot isométrico como en el Visor IPS frontal grande).
+     */
+    function renderVectorcitoFace(ctx, cx, cy, scale, st) {
+      const { emotion, isBlinking, lookX, lookY, time, yawnAmount } = st;
+      const gap = 5.6 * scale;
+      const lx = cx - gap + lookX * scale;
+      const rx = cx + gap + lookX * scale;
+      const ey = cy + lookY * scale;
+
+      ctx.save();
+      const baseColor = emotion === 'triste' ? '#79d0f2' : (emotion === 'mimado' ? '#ff88ac' : '#5ef2d6');
+      ctx.shadowColor = baseColor;
+      ctx.shadowBlur = 7 * scale;
+      ctx.fillStyle = baseColor;
+      ctx.strokeStyle = baseColor;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const drawBlush = (alpha = 0.78) => {
+        ctx.save();
+        ctx.shadowColor = '#ff8fab';
+        ctx.shadowBlur = 6 * scale;
+        ctx.fillStyle = '#ff8fab';
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.ellipse(cx - 9.2 * scale, cy + 4.4 * scale, 2.7 * scale, 1.5 * scale, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 9.2 * scale, cy + 4.4 * scale, 2.7 * scale, 1.5 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      if (emotion === 'durmiendo') {
+        // 12. Durmiendo: líneas suaves - - con pulso
+        ctx.globalAlpha = 0.65 + 0.35 * Math.sin(time * 2.2);
+        ctx.lineWidth = 2.2 * scale;
+        ctx.beginPath();
+        ctx.moveTo(lx - 3.6 * scale, ey + 1 * scale);
+        ctx.lineTo(lx + 3.6 * scale, ey + 1 * scale);
+        ctx.moveTo(rx - 3.6 * scale, ey + 1 * scale);
+        ctx.lineTo(rx + 3.6 * scale, ey + 1 * scale);
+        ctx.stroke();
+      } else if (emotion === 'cargando') {
+        // 13. Cargando: ojos tranquilos + destello de energía verde suave
+        const pulse = 0.7 + 0.3 * Math.sin(time * 4);
+        ctx.fillStyle = '#6cf7b5';
+        ctx.shadowColor = '#6cf7b5';
+        ctx.globalAlpha = pulse;
+        drawRoundedRect(ctx, lx - 3.6 * scale, ey - 1.6 * scale, 7.2 * scale, 4.2 * scale, 2.1 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.6 * scale, ey - 1.6 * scale, 7.2 * scale, 4.2 * scale, 2.1 * scale);
+        ctx.fill();
+        // Rayito/destello chiquito arriba
+        drawSparkleStar(ctx, cx, cy - 6.8 * scale, 2.4 * scale * pulse);
+      } else if (emotion === 'triste') {
+        // 8. Triste: ojos caídos hacia afuera + lagrimita animada cayendo
+        ctx.save();
+        ctx.translate(lx, ey + 0.8 * scale);
+        ctx.rotate(-0.22);
+        drawRoundedRect(ctx, -3.5 * scale, -3.4 * scale, 7.0 * scale, 6.8 * scale, 3.2 * scale);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(rx, ey + 0.8 * scale);
+        ctx.rotate(0.22);
+        drawRoundedRect(ctx, -3.5 * scale, -3.4 * scale, 7.0 * scale, 6.8 * scale, 3.2 * scale);
+        ctx.fill();
+        ctx.restore();
+
+        // Párpados inclinados de tristeza
+        ctx.fillStyle = '#12151d';
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(lx - 4.5 * scale, ey - 4.5 * scale);
+        ctx.lineTo(lx + 4.5 * scale, ey - 2.0 * scale);
+        ctx.lineTo(lx + 4.5 * scale, ey - 6.5 * scale);
+        ctx.lineTo(lx - 4.5 * scale, ey - 6.5 * scale);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(rx + 4.5 * scale, ey - 4.5 * scale);
+        ctx.lineTo(rx - 4.5 * scale, ey - 2.0 * scale);
+        ctx.lineTo(rx - 4.5 * scale, ey - 6.5 * scale);
+        ctx.lineTo(rx + 4.5 * scale, ey - 6.5 * scale);
+        ctx.closePath();
+        ctx.fill();
+
+        // Lagrimita azulada animada cayendo suavemente
+        const tearPhase = (time * 0.75) % 1;
+        const tearY = ey + 3.2 * scale + tearPhase * 6.5 * scale;
+        ctx.fillStyle = '#9ee2ff';
+        ctx.globalAlpha = 1 - tearPhase * 0.7;
+        ctx.beginPath();
+        ctx.arc(rx + 1.8 * scale, tearY, 1.5 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (emotion === 'mimado') {
+        // 3. Mimado: ojos de corazón + mejillas rosadas
+        const pulse = 1 + 0.08 * Math.sin(time * 8);
+        drawMiniHeart(ctx, lx, ey + 0.4 * scale, 4.0 * scale * pulse);
+        drawMiniHeart(ctx, rx, ey + 0.4 * scale, 4.0 * scale * pulse);
+        drawBlush(0.9);
+      } else if (emotion === 'feliz') {
+        // 2. Feliz: arcos ^ ^ radiantes
+        ctx.lineWidth = 2.6 * scale;
+        [lx, rx].forEach(ex => {
+          ctx.beginPath();
+          ctx.arc(ex, ey + 2.2 * scale, 4.0 * scale, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        });
+        drawBlush(0.75);
+      } else if (emotion === 'aja') {
+        // 4. ¡Ajá!: ojos abiertos con destello/estrellita
+        const pulse = 1 + 0.14 * Math.sin(time * 10);
+        drawSparkleStar(ctx, lx, ey, 4.5 * scale * pulse);
+        drawSparkleStar(ctx, rx, ey, 4.5 * scale * pulse);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowBlur = 0;
+        drawSparkleStar(ctx, lx, ey, 1.8 * scale);
+        drawSparkleStar(ctx, rx, ey, 1.8 * scale);
+      } else if (emotion === 'orgulloso') {
+        // 10. Orgulloso: ojos sonrientes satisfechos
+        ctx.lineWidth = 2.5 * scale;
+        [lx, rx].forEach(ex => {
+          ctx.beginPath();
+          ctx.moveTo(ex - 3.8 * scale, ey + 1.2 * scale);
+          ctx.quadraticCurveTo(ex, ey - 3.4 * scale, ex + 3.8 * scale, ey + 1.2 * scale);
+          ctx.stroke();
+        });
+        drawBlush(0.55);
+      } else if (isBlinking) {
+        // Parpadeo natural
+        ctx.lineWidth = 2.1 * scale;
+        ctx.beginPath();
+        ctx.moveTo(lx - 3.6 * scale, ey);
+        ctx.lineTo(lx + 3.6 * scale, ey);
+        ctx.moveTo(rx - 3.6 * scale, ey);
+        ctx.lineTo(rx + 3.6 * scale, ey);
+        ctx.stroke();
+      } else if (emotion === 'cuidando') {
+        // 5. Cuidando: ojos tiernos y concentrados
+        drawRoundedRect(ctx, lx - 3.6 * scale, ey - 3.2 * scale, 7.2 * scale, 6.8 * scale, 3.2 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.6 * scale, ey - 3.2 * scale, 7.2 * scale, 6.8 * scale, 3.2 * scale);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(lx - 1 * scale, ey - 1 * scale, 1.2 * scale, 0, Math.PI * 2);
+        ctx.arc(rx - 1 * scale, ey - 1 * scale, 1.2 * scale, 0, Math.PI * 2);
+        ctx.fill();
+        drawBlush(0.45);
+      } else if (emotion === 'pensando') {
+        // 6. Pensando: ojo izquierdo entrecerrado, derecho más grande mirando arriba
+        drawRoundedRect(ctx, lx - 3.5 * scale, ey - 1.7 * scale, 7.0 * scale, 3.8 * scale, 1.9 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.6 * scale, ey - 5.2 * scale, 7.2 * scale, 9.8 * scale, 3.5 * scale);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(rx + 1.1 * scale, ey - 2.3 * scale, 1.3 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (emotion === 'preocupado') {
+        // 7. Preocupado: cejas inclinadas con inquietud
+        drawRoundedRect(ctx, lx - 3.5 * scale, ey - 4.4 * scale, 7.0 * scale, 8.8 * scale, 3.4 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.5 * scale, ey - 4.4 * scale, 7.0 * scale, 8.8 * scale, 3.4 * scale);
+        ctx.fill();
+        ctx.fillStyle = '#12151d';
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.moveTo(lx - 4.2 * scale, ey - 2.2 * scale);
+        ctx.lineTo(lx + 4.2 * scale, ey - 5.2 * scale);
+        ctx.lineTo(lx - 4.2 * scale, ey - 6.0 * scale);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(rx + 4.2 * scale, ey - 2.2 * scale);
+        ctx.lineTo(rx - 4.2 * scale, ey - 5.2 * scale);
+        ctx.lineTo(rx + 4.2 * scale, ey - 6.0 * scale);
+        ctx.closePath();
+        ctx.fill();
+      } else if (emotion === 'resiliente') {
+        // 9. Resiliente: ojos suaves y decididos
+        drawRoundedRect(ctx, lx - 3.6 * scale, ey - 3.8 * scale, 7.2 * scale, 7.8 * scale, 3.2 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.6 * scale, ey - 3.8 * scale, 7.2 * scale, 7.8 * scale, 3.2 * scale);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(lx, ey - 1.2 * scale, 1.3 * scale, 0, Math.PI * 2);
+        ctx.arc(rx, ey - 1.2 * scale, 1.3 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (emotion === 'somnoliento') {
+        // 11. Somnoliento: párpados pesados
+        drawRoundedRect(ctx, lx - 3.6 * scale, ey - 1.0 * scale, 7.2 * scale, 5.2 * scale, 2.4 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.6 * scale, ey - 1.0 * scale, 7.2 * scale, 5.2 * scale, 2.4 * scale);
+        ctx.fill();
+        ctx.fillStyle = '#12151d';
+        ctx.shadowBlur = 0;
+        ctx.fillRect(lx - 4.2 * scale, ey - 4.8 * scale, 8.4 * scale, 4.2 * scale);
+        ctx.fillRect(rx - 4.2 * scale, ey - 4.8 * scale, 8.4 * scale, 4.2 * scale);
+      } else if (emotion === 'observando' && yawnAmount > 0.06) {
+        // 14b. Observando con bostezo tierno ocasional
+        ctx.lineWidth = 2.2 * scale;
+        [lx, rx].forEach(ex => {
+          ctx.beginPath();
+          ctx.arc(ex, ey + 1.0 * scale, 3.5 * scale, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 4.8 * scale, 2.2 * scale * yawnAmount, 2.8 * scale * yawnAmount, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 1. Curioso / 14. Observando: ojos grandes redondeados
+        const h = emotion === 'observando' ? 9.8 * scale : 9.4 * scale;
+        drawRoundedRect(ctx, lx - 3.5 * scale, ey - h / 2, 7.0 * scale, h, 3.5 * scale);
+        ctx.fill();
+        drawRoundedRect(ctx, rx - 3.5 * scale, ey - h / 2, 7.0 * scale, h, 3.5 * scale);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(lx - 1.1 * scale, ey - 1.9 * scale, 1.3 * scale, 0, Math.PI * 2);
+        ctx.arc(rx - 1.1 * scale, ey - 1.9 * scale, 1.3 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // ============================================================================
+    // 3. APLICACIÓN PRINCIPAL: VECTORCITO JARDINERO
+    // ============================================================================
+    class VectorcitoJardineroApp {
+      constructor() {
+        this.canvas = document.getElementById('isoCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.ipsCanvas = document.getElementById('ipsCanvas');
+        this.ipsCtx = this.ipsCanvas.getContext('2d');
+        this.audio = new CozyAudio();
+
+        this.gridSize = 10;
+        this.tileW = 64;
+        this.tileH = 32;
+        this.originX = 0;
+        this.originY = 0;
+
+        // Controles de UI
+        this.paused = false;
+        this.simSpeed = 1;
+        this.showXray = true;
+        this.lightMode = 'auto'; // 'auto', 'day', 'sunset', 'night'
+        this.zenStoneMode = false;
+        this.hoverTile = null;
+        this.mouseScreen = { x: 0, y: 0, inside: false };
+        this.selectedPlantId = null;
+        this.popoverTimer = 0;
+
+        // Ciclo de luz ambiental (0..1: 0=Mañana, 0.3=Mediodía, 0.6=Tarde, 0.85=Noche)
+        this.dayClock = 0.08;
+        this.fireflies = Array.from({ length: 18 }, () => ({
+          x: Math.random(),
+          y: Math.random() * 0.85,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 0.6
+        }));
+
+        // Estaciones fijas del escritorio
+        this.stations = {
+          dock:  { x: 0, y: 0, label: 'Base de carga' },
+          water: { x: 8, y: 1, label: 'Fuente de agua' },
+          fert:  { x: 1, y: 8, label: 'Abono orgánico' },
+          seeds: { x: 8, y: 8, label: 'Semillas' }
+        };
+
+        this.visualTime = 0;
+        this.simTime = 0;
+        this.nextPlantId = 1;
+
+        this.initGarden();
+        this.bindUI();
+        this.resize();
+
+        this.lastFrame = performance.now();
+        requestAnimationFrame(t => this.loop(t));
+      }
+
+      // ------------------------------------------------------------------------
+      // INICIALIZACIÓN DEL JARDÍN Y MENTE NOVATA
+      // ------------------------------------------------------------------------
+      initGarden() {
+        this.simTime = 0;
+        this.plants = [];
+        this.zenStones = new Set();
+        this.particles = [];
+        this.bubbles = [];
+        this.diary = [];
+        this.selectedPlantId = null;
+
+        // Primera plantita inicial en (4, 4)
+        this.plants.push({
+          id: this.nextPlantId++,
+          x: 4, y: 4,
+          water: 58,
+          nutrients: 55,
+          health: 100,
+          growth: 26,
+          stage: 1, // Brote joven
+          species: SPECIES[0],
+          state: 'alive',
+          discovered: false,
+          bloomCounted: false,
+          causeOfDeath: null
+        });
+
+        // Mapa de baldosas exploradas
+        this.explored = Array.from({ length: this.gridSize }, () =>
+          Array.from({ length: this.gridSize }, () => false)
+        );
+
+        // Conocimiento y aprendizaje causal de Vectorcito
+        this.mind = {
+          knowsDock: true,
+          knowsWater: false,
+          knowsFert: false,
+          knowsSeeds: false,
+          sabeAgua: 18,
+          sabeAbono: 12,
+          confianza: 25,
+          maxPlants: 1,
+          bloomsTotal: 0,
+          lessonsTotal: 0
+        };
+
+        // Vectorcito inicia en su base (0, 0)
+        this.bot = {
+          gx: 0, gy: 0,
+          vx: 0, vy: 0,
+          dir: 0,
+          vAngle: 0,
+          linearSpeed: 0,
+          angularSpeed: 0,
+          leftTreadPos: 0,
+          rightTreadPos: 0,
+          pitchTilt: 0,
+          headTilt: 0,
+          armAngle: 0,
+          carrying: null, // null | 'water' | 'fert' | 'seed'
+          battery: 100,
+          emotion: 'curioso',
+          emotionTimer: 0,
+          blinkTimer: 2.2,
+          isBlinking: false,
+          yawnTimer: 6.0,
+          yawnAmount: 0,
+          lookX: 0,
+          lookY: 0,
+          // Máquina de estados
+          state: 'idle', // 'idle', 'moving', 'acting', 'grieving', 'charging', 'petted', 'waiting'
+          stateTimer: 0,
+          path: [],
+          goalTile: null,
+          currentTask: null, // { type, targetX, targetY, plantId, intendedResource }
+          idleWait: 0.6
+        };
+
+        this.revealAround(0, 0, 2.2);
+        this.addDiary('Desperté en mi base. Qué tranquilo está el escritorio hoy... voy a explorar.', 'normal');
+        this.updateUI();
+      }
+
+      addDiary(text, tone = 'normal') {
+        this.diary.unshift({ text, tone, id: Math.random() });
+        if (this.diary.length > 5) this.diary.pop();
+        this.renderDiary();
+      }
+
+      renderDiary() {
+        const list = document.getElementById('diaryList');
+        list.innerHTML = '';
+        for (const entry of this.diary) {
+          const div = document.createElement('div');
+          div.className = `diary-item ${entry.tone !== 'normal' ? entry.tone : ''}`;
+          div.textContent = entry.text;
+          list.appendChild(div);
+        }
+      }
+
+      // ------------------------------------------------------------------------
+      // PROYECCIÓN ISOMÉTRICA Y REDIMENSIONADO
+      // ------------------------------------------------------------------------
+      resize() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.width = Math.max(320, rect.width);
+        this.height = Math.max(300, rect.height);
+
+        this.canvas.width = Math.round(this.width * dpr);
+        this.canvas.height = Math.round(this.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const maxW = (this.width * 0.86) / this.gridSize;
+        const maxH = ((this.height * 0.72) / this.gridSize) * 2;
+        this.tileW = Math.max(32, Math.min(72, maxW, maxH));
+        this.tileH = this.tileW * 0.5;
+        this.originX = this.width * 0.5;
+        this.originY = this.height * 0.25;
+
+        const ipsRect = this.ipsCanvas.parentElement.getBoundingClientRect();
+        this.ipsW = Math.max(180, ipsRect.width);
+        this.ipsH = Math.max(92, ipsRect.height);
+        this.ipsCanvas.width = Math.round(this.ipsW * dpr);
+        this.ipsCanvas.height = Math.round(this.ipsH * dpr);
+        this.ipsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      gridToIso(gx, gy) {
+        return {
+          x: this.originX + (gx - gy) * (this.tileW * 0.5),
+          y: this.originY + (gx + gy) * (this.tileH * 0.5)
+        };
+      }
+
+      screenToGrid(sx, sy) {
+        const dx = sx - this.originX;
+        const dy = sy - this.originY;
+        const gx = Math.floor((dx / (this.tileW * 0.5) + dy / (this.tileH * 0.5)) * 0.5);
+        const gy = Math.floor((dy / (this.tileH * 0.5) - dx / (this.tileW * 0.5)) * 0.5);
+        if (this.inBounds(gx, gy)) return { x: gx, y: gy };
+        return null;
+      }
+
+      inBounds(x, y) {
+        return x >= 0 && y >= 0 && x < this.gridSize && y < this.gridSize;
+      }
+
+      key(x, y) { return `${x},${y}`; }
+
+      isStationTile(x, y) {
+        return Object.values(this.stations).some(s => s.x === x && s.y === y);
+      }
+
+      getPlantAt(x, y) {
+        return this.plants.find(p => p.x === x && p.y === y) || null;
+      }
+
+      isWalkable(x, y, allowGoal = null) {
+        if (!this.inBounds(x, y)) return false;
+        if (allowGoal && x === allowGoal.x && y === allowGoal.y) return true;
+        // La base de carga es transitable
+        if (x === this.stations.dock.x && y === this.stations.dock.y) return true;
+        if (this.isStationTile(x, y)) return false;
+        if (this.zenStones.has(this.key(x, y))) return false;
+        if (this.getPlantAt(x, y)) return false;
+        return true;
+      }
+
+      // ------------------------------------------------------------------------
+      // BÚSQUEDA DE CAMINOS (A* / BFS) Y DESCUBRIMIENTO
+      // ------------------------------------------------------------------------
+      findPath(startX, startY, goalX, goalY, stopAdjacent = false) {
+        if (startX === goalX && startY === goalY) return [];
+        if (stopAdjacent && Math.abs(startX - goalX) + Math.abs(startY - goalY) === 1) return [];
+
+        const queue = [{ x: startX, y: startY, path: [] }];
+        const visited = new Set([this.key(startX, startY)]);
+
+        while (queue.length > 0) {
+          const cur = queue.shift();
+          for (const d of DIRS) {
+            const nx = cur.x + d.dx;
+            const ny = cur.y + d.dy;
+            const k = this.key(nx, ny);
+            if (visited.has(k)) continue;
+
+            if (stopAdjacent && Math.abs(nx - goalX) + Math.abs(ny - goalY) === 1 && this.isWalkable(nx, ny)) {
+              return [...cur.path, { x: nx, y: ny }];
+            }
+            if (!stopAdjacent && nx === goalX && ny === goalY && this.isWalkable(nx, ny, { x: goalX, y: goalY })) {
+              return [...cur.path, { x: nx, y: ny }];
+            }
+            if (!this.isWalkable(nx, ny)) continue;
+
+            visited.add(k);
+            queue.push({ x: nx, y: ny, path: [...cur.path, { x: nx, y: ny }] });
+          }
+        }
+        return null;
+      }
+
+      revealAround(cx, cy, radius = 2.55) {
+        for (let y = 0; y < this.gridSize; y++) {
+          for (let x = 0; x < this.gridSize; x++) {
+            if (Math.hypot(x - cx, y - cy) <= radius) {
+              this.explored[y][x] = true;
+            }
+          }
+        }
+
+        // Comprobar descubrimientos de estaciones y primera plantita
+        const checkStation = (st, flag, msg) => {
+          if (!this.mind[flag] && Math.hypot(st.x - cx, st.y - cy) <= radius + 0.3) {
+            this.mind[flag] = true;
+            this.bot.emotion = 'aja';
+            this.bot.emotionTimer = 1.6;
+            this.spawnBubble('✨', '#13997f');
+            this.addDiary(msg, 'joy');
+            this.audio.playDiscover();
+          }
+        };
+
+        checkStation(this.stations.water, 'knowsWater', '¡Encontré una fuente de agua fresca! Quizá sirva para las plantas 💧');
+        checkStation(this.stations.fert, 'knowsFert', 'Descubrí un frasco de abono orgánico con aroma a tierra rica 🌿');
+        checkStation(this.stations.seeds, 'knowsSeeds', '¡Un cuenco con semillas doradas! Algún día me animaré a sembrar una 🌾');
+
+        for (const p of this.plants) {
+          if (!p.discovered && Math.hypot(p.x - cx, p.y - cy) <= radius + 0.25) {
+            p.discovered = true;
+            this.bot.emotion = 'aja';
+            this.bot.emotionTimer = 1.8;
+            this.spawnBubble('🌱', '#4e8a5c');
+            this.addDiary('¡Hola, pequeña plantita! Prometo aprender a cuidarte bien 🌱', 'joy');
+            this.audio.playDiscover();
+          }
+        }
+      }
+
+      // ------------------------------------------------------------------------
+      // INTERACCIÓN DEL USUARIO Y UI
+      // ------------------------------------------------------------------------
+      togglePause() {
+        this.paused = !this.paused;
+        const btn = document.getElementById('btnPause');
+        const icon = document.getElementById('pauseIcon');
+        const label = document.getElementById('pauseLabel');
+        const banner = document.getElementById('pauseBanner');
+
+        if (this.paused) {
+          btn.classList.add('paused');
+          icon.textContent = '▶️';
+          label.textContent = 'Reanudar';
+          banner.classList.add('visible');
+          this.audio.playSoftChirp();
+        } else {
+          btn.classList.remove('paused');
+          icon.textContent = '⏸️';
+          label.textContent = 'Pausar';
+          banner.classList.remove('visible');
+          if (this.bot.state === 'waiting') {
+            this.bot.state = 'idle';
+            this.bot.emotion = 'curioso';
+          }
+          this.audio.playSoftChirp();
+        }
+      }
+
+      bindUI() {
+        window.addEventListener('resize', () => this.resize());
+        const unlockOnce = () => {
+          this.audio.unlock();
+          window.removeEventListener('pointerdown', unlockOnce);
+        };
+        window.addEventListener('pointerdown', unlockOnce);
+
+        document.getElementById('btnPause').addEventListener('click', () => {
+          this.audio.unlock();
+          this.togglePause();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+            e.preventDefault();
+            this.audio.unlock();
+            this.togglePause();
+          }
+        });
+
+        document.querySelectorAll('.speed-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.simSpeed = parseInt(btn.dataset.speed, 10);
+            document.querySelectorAll('.speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        document.getElementById('btnXray').addEventListener('click', (e) => {
+          this.showXray = !this.showXray;
+          e.currentTarget.classList.toggle('active-mint', this.showXray);
+          e.currentTarget.innerHTML = `<span>🧠</span> Rayos X: ${this.showXray ? 'Sí' : 'No'}`;
+        });
+
+        document.querySelectorAll('.light-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            this.lightMode = btn.dataset.light;
+            document.querySelectorAll('.light-btn').forEach(b => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        document.getElementById('btnSound').addEventListener('click', () => {
+          this.audio.unlock();
+          this.audio.enabled = !this.audio.enabled;
+          document.getElementById('soundIcon').textContent = this.audio.enabled ? '🔊' : '🔇';
+          document.getElementById('soundLabel').textContent = this.audio.enabled ? 'Sonido' : 'Silencio';
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+          this.audio.unlock();
+          this.initGarden();
+          this.audio.playSoftChirp();
+        });
+
+        // Gestos opcionales
+        document.getElementById('btnPet').addEventListener('click', () => {
+          this.audio.unlock();
+          this.petOrConsole();
+        });
+        document.getElementById('ipsHousing').addEventListener('click', () => {
+          this.audio.unlock();
+          this.petOrConsole();
+        });
+
+        document.getElementById('btnMist').addEventListener('click', () => {
+          this.audio.unlock();
+          this.userMistPlant();
+        });
+
+        document.getElementById('btnZenStone').addEventListener('click', (e) => {
+          this.zenStoneMode = !this.zenStoneMode;
+          e.currentTarget.classList.toggle('active-zen', this.zenStoneMode);
+          document.getElementById('stageHint').textContent = this.zenStoneMode
+            ? 'Modo Piedrita Zen activo: toca una baldosa libre para poner o quitar una piedrita'
+            : 'Toca a Vectorcito para acariciarlo o consolarlo · Toca una planta para ver su salud';
+        });
+
+        document.getElementById('btnDrought').addEventListener('click', () => {
+          this.audio.unlock();
+          const alive = this.plants.filter(p => p.state === 'alive');
+          if (alive.length > 0) {
+            const p = alive[0];
+            p.water = Math.max(4, p.water - 46);
+            p.health = Math.max(20, p.health - 22);
+            this.addDiary('El aire se siente muy seco de repente... debo revisar mis plantitas ☀️', 'sad');
+            this.audio.playSoftChirp();
+          }
+        });
+
+        // Eventos del Canvas
+        this.canvas.addEventListener('pointermove', (e) => {
+          const rect = this.canvas.getBoundingClientRect();
+          this.mouseScreen = { x: e.clientX - rect.left, y: e.clientY - rect.top, inside: true };
+          this.hoverTile = this.screenToGrid(this.mouseScreen.x, this.mouseScreen.y);
+        });
+        this.canvas.addEventListener('pointerleave', () => {
+          this.mouseScreen.inside = false;
+          this.hoverTile = null;
+        });
+        this.canvas.addEventListener('pointerdown', (e) => {
+          this.audio.unlock();
+          const rect = this.canvas.getBoundingClientRect();
+          const sx = e.clientX - rect.left;
+          const sy = e.clientY - rect.top;
+
+          // ¿Tocó a Vectorcito?
+          const bPos = this.gridToIso(this.bot.vx + 0.5, this.bot.vy + 0.5);
+          if (Math.hypot(sx - bPos.x, sy - (bPos.y - this.tileH * 0.65)) < this.tileW * 0.6) {
+            this.petOrConsole();
+            return;
+          }
+
+          const tile = this.screenToGrid(sx, sy);
+          if (!tile) {
+            this.selectedPlantId = null;
+            return;
+          }
+
+          // ¿Tocó una planta?
+          const plant = this.getPlantAt(tile.x, tile.y);
+          if (plant) {
+            this.selectedPlantId = plant.id;
+            this.popoverTimer = 6.0;
+            this.audio.playSoftChirp();
+            return;
+          } else {
+            this.selectedPlantId = null;
+          }
+
+          // Modo piedrita zen
+          if (this.zenStoneMode) {
+            const k = this.key(tile.x, tile.y);
+            if (this.zenStones.has(k)) {
+              this.zenStones.delete(k);
+              this.audio.playSoftChirp();
+            } else if (!this.isStationTile(tile.x, tile.y) && !(tile.x === this.bot.gx && tile.y === this.bot.gy)) {
+              this.zenStones.add(k);
+              this.audio.playFertilize();
+            }
+          }
+        });
+      }
+
+      petOrConsole() {
+        const b = this.bot;
+        const wasSad = b.state === 'grieving' || b.emotion === 'triste';
+        b.emotion = wasSad ? 'resiliente' : 'mimado';
+        b.emotionTimer = 2.4;
+
+        if (wasSad) {
+          this.mind.confianza = Math.min(100, this.mind.confianza + 6);
+          this.addDiary('Gracias por quedarte conmigo... me siento mejor para volver a intentarlo 💙', 'love');
+        } else {
+          this.addDiary('Qué bonito sentir tu compañía aquí en el escritorio 💖', 'love');
+        }
+
+        if (b.state !== 'charging' && b.state !== 'waiting' && b.state !== 'grieving') {
+          b.state = 'petted';
+          b.stateTimer = 0.9;
+        }
+        this.audio.playPurr();
+
+        const pos = this.gridToIso(b.vx + 0.5, b.vy + 0.5);
+        for (let i = 0; i < 6; i++) {
+          this.particles.push({
+            type: 'heart',
+            x: pos.x + (Math.random() - 0.5) * 32,
+            y: pos.y - 34 - Math.random() * 14,
+            vx: (Math.random() - 0.5) * 26,
+            vy: -30 - Math.random() * 22,
+            life: 1,
+            size: 7 + Math.random() * 3.5
+          });
+        }
+      }
+
+      userMistPlant() {
+        const alive = this.plants.filter(p => p.state === 'alive');
+        if (alive.length === 0) return;
+        alive.sort((a, b) => a.water - b.water);
+        const target = alive[0];
+        target.water = Math.min(100, target.water + 38);
+        target.health = Math.min(100, target.health + 10);
+        this.audio.playWaterDrops();
+        this.spawnPlantParticles(target.x, target.y, 'water', 8);
+        this.addDiary('¡Una brisa fresca de agua! Gracias por ayudar a nuestra plantita 💧', 'joy');
+      }
+
+      spawnBubble(text, color = '#343136') {
+        const pos = this.gridToIso(this.bot.vx + 0.5, this.bot.vy + 0.5);
+        this.bubbles.push({
+          text, color,
+          x: pos.x + (Math.random() - 0.5) * 10,
+          y: pos.y - this.tileH * 1.65,
+          vy: -20,
+          life: 1.0
+        });
+      }
+
+      spawnPlantParticles(gx, gy, type, count = 7) {
+        const pos = this.gridToIso(gx + 0.5, gy + 0.5);
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            type,
+            x: pos.x + (Math.random() - 0.5) * 24,
+            y: pos.y - 26 - Math.random() * 12,
+            vx: (Math.random() - 0.5) * 22,
+            vy: type === 'water' ? 18 + Math.random() * 18 : -20 - Math.random() * 20,
+            life: 1,
+            size: 4 + Math.random() * 3
+          });
+        }
+      }
+
+      // ------------------------------------------------------------------------
+      // CEREBRO AUTÓNOMO DEL JARDINERO (EXPLORACIÓN, APRENDIZAJE, DUELO, SIEMBRA)
+      // ------------------------------------------------------------------------
+      decideNextTask() {
+        const b = this.bot;
+        const m = this.mind;
+        if (this.paused) {
+          b.state = 'waiting';
+          if (b.emotionTimer <= 0) b.emotion = 'observando';
+          return;
+        }
+
+        // 1. Batería baja (< 28%) -> volver a base de carga (0, 0)
+        if (b.battery < 28) {
+          if (b.gx === 0 && b.gy === 0) {
+            b.state = 'charging';
+            b.emotion = 'durmiendo';
+            this.addDiary('Regresé a mi base para descansar un ratito y recargar energías 🔋', 'normal');
+            return;
+          }
+          const path = this.findPath(b.gx, b.gy, 0, 0, false);
+          if (path) {
+            b.emotion = 'somnoliento';
+            this.startTask({ type: 'go_dock', targetX: 0, targetY: 0 }, path);
+            return;
+          }
+        }
+
+        // 2. ¿Hay alguna planta marchita? -> Acercarse y vivir el duelo
+        const wilted = this.plants.find(p => p.state === 'wilted');
+        if (wilted) {
+          const path = this.findPath(b.gx, b.gy, wilted.x, wilted.y, true);
+          if (path !== null) {
+            b.emotion = 'preocupado';
+            this.startTask({ type: 'grieve_plant', targetX: wilted.x, targetY: wilted.y, plantId: wilted.id }, path);
+            return;
+          }
+        }
+
+        // 3. Si ya lleva un recurso en su bracito, entregarlo
+        if (b.carrying === 'water' || b.carrying === 'fert') {
+          const alive = this.plants.filter(p => p.state === 'alive' && p.discovered);
+          if (alive.length > 0) {
+            alive.sort((a, c) => (b.carrying === 'water' ? a.water - c.water : a.nutrients - c.nutrients));
+            const target = alive[0];
+            const path = this.findPath(b.gx, b.gy, target.x, target.y, true);
+            if (path !== null) {
+              this.startTask({ type: 'apply_resource', targetX: target.x, targetY: target.y, plantId: target.id }, path);
+              return;
+            }
+          }
+        }
+
+        if (b.carrying === 'seed') {
+          const spot = this.choosePlantingSpot();
+          if (spot) {
+            const path = this.findPath(b.gx, b.gy, spot.x, spot.y, true);
+            if (path !== null) {
+              this.startTask({ type: 'plant_seed', targetX: spot.x, targetY: spot.y }, path);
+              return;
+            }
+          }
+        }
+
+        // 4. ¿Hay plantas vivas conocidas que necesiten cuidado?
+        const knownAlive = this.plants.filter(p => p.state === 'alive' && p.discovered);
+        if (knownAlive.length > 0) {
+          // Umbral de atención mejora conforme aprende
+          const waterTrigger = 34 + (m.sabeAgua / 100) * 26;
+          const fertTrigger = 30 + (m.sabeAbono / 100) * 24;
+
+          const thirsty = knownAlive.filter(p => p.water < waterTrigger).sort((a, c) => a.water - c.water)[0];
+          const hungry = knownAlive.filter(p => p.nutrients < fertTrigger).sort((a, c) => a.nutrients - c.nutrients)[0];
+
+          if (thirsty && m.knowsWater) {
+            // Si aún es novato, puede dudar o confundirse tiernamente de recurso
+            const mistakeChance = Math.max(0, (50 - m.sabeAgua) / 140);
+            if (m.knowsFert && Math.random() < mistakeChance) {
+              const pFert = this.findPath(b.gx, b.gy, this.stations.fert.x, this.stations.fert.y, true);
+              if (pFert !== null) {
+                b.emotion = 'pensando';
+                this.spawnBubble('?', '#6c7a96');
+                this.startTask({ type: 'fetch_fert', targetX: this.stations.fert.x, targetY: this.stations.fert.y, plantId: thirsty.id }, pFert);
+                return;
+              }
+            }
+            const pWater = this.findPath(b.gx, b.gy, this.stations.water.x, this.stations.water.y, true);
+            if (pWater !== null) {
+              if (thirsty.water < 25) b.emotion = 'preocupado';
+              this.startTask({ type: 'fetch_water', targetX: this.stations.water.x, targetY: this.stations.water.y, plantId: thirsty.id }, pWater);
+              return;
+            }
+          }
+
+          if (hungry && m.knowsFert) {
+            const pFert = this.findPath(b.gx, b.gy, this.stations.fert.x, this.stations.fert.y, true);
+            if (pFert !== null) {
+              this.startTask({ type: 'fetch_fert', targetX: this.stations.fert.x, targetY: this.stations.fert.y, plantId: hungry.id }, pFert);
+              return;
+            }
+          }
+        }
+
+        // 5. Si no hay plantas vivas y ya conoce semillas -> ir a buscar una semilla con resiliencia
+        if (this.plants.filter(p => p.state === 'alive').length === 0 && m.knowsSeeds) {
+          const pSeed = this.findPath(b.gx, b.gy, this.stations.seeds.x, this.stations.seeds.y, true);
+          if (pSeed !== null) {
+            b.emotion = 'resiliente';
+            this.startTask({ type: 'fetch_seed', targetX: this.stations.seeds.x, targetY: this.stations.seeds.y }, pSeed);
+            return;
+          }
+        }
+
+        // 6. Expansión autónoma del jardín
+        const alivePlants = this.plants.filter(p => p.state === 'alive');
+        const allHealthy = alivePlants.length > 0 && alivePlants.every(p => p.water > 42 && p.nutrients > 35 && p.health > 75);
+        if (m.knowsWater && m.knowsFert && m.knowsSeeds && m.confianza >= 55 && b.battery > 48 &&
+            alivePlants.length < m.maxPlants && allHealthy) {
+          const pSeed = this.findPath(b.gx, b.gy, this.stations.seeds.x, this.stations.seeds.y, true);
+          if (pSeed !== null) {
+            b.emotion = 'orgulloso';
+            this.addDiary('Me siento más seguro cuidando el jardín... voy por una semilla nueva 🌾', 'joy');
+            this.startTask({ type: 'fetch_seed', targetX: this.stations.seeds.x, targetY: this.stations.seeds.y }, pSeed);
+            return;
+          }
+        }
+
+        // 7. Fase 1: Explorar zonas no descubiertas del escritorio
+        const unexplored = this.findNearestUnexplored();
+        if (unexplored) {
+          const path = this.findPath(b.gx, b.gy, unexplored.x, unexplored.y, false);
+          if (path && path.length > 0) {
+            this.startTask({ type: 'explore', targetX: unexplored.x, targetY: unexplored.y }, path);
+            return;
+          }
+        }
+
+        // 8. Patrulla serena: visitar una plantita para observarla con cariño
+        if (knownAlive.length > 0) {
+          const pick = knownAlive[Math.floor(Math.random() * knownAlive.length)];
+          const path = this.findPath(b.gx, b.gy, pick.x, pick.y, true);
+          if (path && path.length > 0) {
+            this.startTask({ type: 'admire', targetX: pick.x, targetY: pick.y, plantId: pick.id }, path);
+            return;
+          }
+        }
+
+        b.idleWait = 0.8;
+      }
+
+      findNearestUnexplored() {
+        let best = null;
+        let bestDist = Infinity;
+        for (let y = 0; y < this.gridSize; y++) {
+          for (let x = 0; x < this.gridSize; x++) {
+            if (!this.explored[y][x] && this.isWalkable(x, y)) {
+              const d = Math.hypot(x - this.bot.gx, y - this.bot.gy);
+              if (d < bestDist) {
+                bestDist = d;
+                best = { x, y };
+              }
+            }
+          }
+        }
+        return best;
+      }
+
+      choosePlantingSpot() {
+        const candidates = [];
+        for (let y = 1; y < this.gridSize - 1; y++) {
+          for (let x = 1; x < this.gridSize - 1; x++) {
+            if (!this.isWalkable(x, y)) continue;
+            // Evitar quedar pegado a estaciones o a otras plantas
+            let minDist = Infinity;
+            for (const st of Object.values(this.stations)) {
+              minDist = Math.min(minDist, Math.hypot(x - st.x, y - st.y));
+            }
+            for (const p of this.plants) {
+              minDist = Math.min(minDist, Math.hypot(x - p.x, y - p.y));
+            }
+            if (minDist >= 2.0) {
+              candidates.push({ x, y, score: minDist + Math.random() * 0.8 });
+            }
+          }
+        }
+        if (candidates.length === 0) return null;
+        candidates.sort((a, b) => b.score - a.score);
+        return candidates[0];
+      }
+
+      startTask(task, path) {
+        const b = this.bot;
+        b.currentTask = task;
+        b.path = path || [];
+        b.goalTile = { x: task.targetX, y: task.targetY };
+        if (b.path.length > 0) {
+          b.state = 'moving';
+        } else {
+          this.completeCurrentTask();
+        }
+      }
+
+      completeCurrentTask() {
+        const b = this.bot;
+        const m = this.mind;
+        const task = b.currentTask;
+        if (!task) { b.state = 'idle'; return; }
+
+        // Orientar hacia el objetivo si es adyacente
+        const dx = task.targetX - b.gx;
+        const dy = task.targetY - b.gy;
+        const faceDir = DIRS.findIndex(d => d.dx === dx && d.dy === dy);
+        if (faceDir !== -1) b.dir = faceDir;
+
+        if (task.type === 'go_dock') {
+          b.state = 'charging';
+          b.emotion = 'durmiendo';
+          b.currentTask = null;
+          this.addDiary('Ya estoy en mi base. Un descansito reparador... zZz', 'normal');
+        } else if (task.type === 'fetch_water') {
+          b.carrying = 'water';
+          b.state = 'acting';
+          b.stateTimer = 0.7;
+          b.emotion = 'cuidando';
+          this.audio.playWaterDrops();
+          b.currentTask = null;
+        } else if (task.type === 'fetch_fert') {
+          b.carrying = 'fert';
+          b.state = 'acting';
+          b.stateTimer = 0.7;
+          b.emotion = 'cuidando';
+          this.audio.playFertilize();
+          b.currentTask = null;
+        } else if (task.type === 'fetch_seed') {
+          b.carrying = 'seed';
+          b.state = 'acting';
+          b.stateTimer = 0.75;
+          b.emotion = 'orgulloso';
+          this.audio.playSoftChirp();
+          b.currentTask = null;
+        } else if (task.type === 'apply_resource') {
+          const plant = this.plants.find(p => p.id === task.plantId);
+          if (plant && plant.state === 'alive') {
+            if (b.carrying === 'water') {
+              const needed = plant.water < 65;
+              plant.water = Math.min(100, plant.water + 54);
+              plant.health = Math.min(100, plant.health + 14);
+              this.spawnPlantParticles(plant.x, plant.y, 'water', 9);
+              this.audio.playWaterDrops();
+              if (needed) {
+                m.sabeAgua = Math.min(100, m.sabeAgua + 12);
+                m.confianza = Math.min(100, m.confianza + 8);
+                b.emotion = 'feliz';
+                b.emotionTimer = 1.6;
+                this.addDiary('¡Sus hojitas se levantaron con el agua! Cada vez la entiendo mejor 💧', 'joy');
+              } else {
+                m.sabeAgua = Math.min(100, m.sabeAgua + 4);
+                b.emotion = 'pensando';
+                b.emotionTimer = 1.2;
+                this.addDiary('Hmm, la tierra ya estaba húmeda... lo recordaré para la próxima 🤔', 'normal');
+              }
+            } else if (b.carrying === 'fert') {
+              const needed = plant.nutrients < 65;
+              plant.nutrients = Math.min(100, plant.nutrients + 56);
+              plant.health = Math.min(100, plant.health + 10);
+              this.spawnPlantParticles(plant.x, plant.y, 'fert', 9);
+              this.audio.playFertilize();
+              if (needed) {
+                m.sabeAbono = Math.min(100, m.sabeAbono + 14);
+                m.confianza = Math.min(100, m.confianza + 8);
+                b.emotion = 'feliz';
+                b.emotionTimer = 1.6;
+                this.addDiary('Un poquito de abono orgánico para que crezca fuerte 🌿', 'joy');
+              } else {
+                m.sabeAbono = Math.min(100, m.sabeAbono + 5);
+                b.emotion = 'pensando';
+                b.emotionTimer = 1.2;
+                this.addDiary('Parece que hoy prefería agua en vez de abono... buena lección.', 'normal');
+              }
+            }
+            this.updateGardenCapacity();
+          }
+          b.carrying = null;
+          b.state = 'acting';
+          b.stateTimer = 0.85;
+          b.currentTask = null;
+        } else if (task.type === 'plant_seed') {
+          if (this.isWalkable(task.targetX, task.targetY)) {
+            const sp = SPECIES[this.plants.length % SPECIES.length];
+            this.plants.push({
+              id: this.nextPlantId++,
+              x: task.targetX,
+              y: task.targetY,
+              water: 64,
+              nutrients: 64,
+              health: 100,
+              growth: 6,
+              stage: 0,
+              species: sp,
+              state: 'alive',
+              discovered: true,
+              bloomCounted: false,
+              causeOfDeath: null
+            });
+            this.spawnPlantParticles(task.targetX, task.targetY, 'fert', 8);
+            this.audio.playDiscover();
+            b.emotion = 'orgulloso';
+            b.emotionTimer = 2.0;
+            this.addDiary(`Sembré una nueva ${sp.name.toLowerCase()}. ¡Bienvenida al jardín! 🌱✨`, 'joy');
+          }
+          b.carrying = null;
+          b.state = 'acting';
+          b.stateTimer = 0.9;
+          b.currentTask = null;
+        } else if (task.type === 'grieve_plant') {
+          b.state = 'grieving';
+          b.stateTimer = 5.0; // Duelo respetuoso de ~5 segundos
+          b.emotion = 'triste';
+          b.emotionTimer = 5.2;
+          this.audio.playSadSigh();
+          const plant = this.plants.find(p => p.id === task.plantId);
+          if (plant) {
+            const cause = plant.causeOfDeath === 'nutrients' ? 'abono' : 'agua';
+            this.addDiary(`Lo siento mucho, plantita... me faltó darte ${cause} a tiempo. Aprenderé de esto.`, 'sad');
+          }
+        } else if (task.type === 'admire') {
+          b.state = 'acting';
+          b.stateTimer = 1.1;
+          b.emotion = 'feliz';
+          b.emotionTimer = 1.4;
+          b.currentTask = null;
+        } else {
+          b.state = 'idle';
+          b.idleWait = 0.25;
+          b.currentTask = null;
+        }
+      }
+
+      updateGardenCapacity() {
+        const m = this.mind;
+        const avgKnow = (m.sabeAgua + m.sabeAbono) * 0.5;
+        if (avgKnow >= 82 && m.confianza >= 82) m.maxPlants = Math.max(m.maxPlants, 5);
+        else if (avgKnow >= 66 && m.confianza >= 72) m.maxPlants = Math.max(m.maxPlants, 4);
+        else if (avgKnow >= 50 && m.confianza >= 62) m.maxPlants = Math.max(m.maxPlants, 3);
+        else if (avgKnow >= 34 && m.confianza >= 55) m.maxPlants = Math.max(m.maxPlants, 2);
+      }
+
+      // ------------------------------------------------------------------------
+      // BIOLOGÍA DE PLANTAS Y FÍSICA CONTINUA SOBRE ORUGAS
+      // ------------------------------------------------------------------------
+      stepPlants(dt) {
+        for (const p of this.plants) {
+          if (p.state !== 'alive') continue;
+
+          // Degradación justa y tranquila
+          p.water = Math.max(0, p.water - dt * 0.85);
+          p.nutrients = Math.max(0, p.nutrients - dt * 0.42);
+
+          if (p.water > 28 && p.nutrients > 25) {
+            const bonus = (p.water > 60 && p.nutrients > 55) ? 1.45 : 1.0;
+            p.growth = Math.min(100, p.growth + dt * 1.15 * bonus);
+            p.health = Math.min(100, p.health + dt * 0.7);
+          }
+
+          if (p.water < 18 || p.nutrients < 15) {
+            const drain = (p.water < 10 ? 1.8 : 0.9) + (p.nutrients < 10 ? 1.0 : 0.4);
+            p.health = Math.max(0, p.health - dt * drain);
+          }
+
+          // Etapas de crecimiento (0..4)
+          const newStage = p.growth >= 95 ? 4 : (p.growth >= 72 ? 3 : (p.growth >= 48 ? 2 : (p.growth >= 22 ? 1 : 0)));
+          if (newStage > p.stage) {
+            p.stage = newStage;
+            if (p.stage === 4 && !p.bloomCounted) {
+              p.bloomCounted = true;
+              this.mind.bloomsTotal++;
+              this.mind.confianza = Math.min(100, this.mind.confianza + 12);
+              this.updateGardenCapacity();
+              this.bot.emotion = 'orgulloso';
+              this.bot.emotionTimer = 2.2;
+              this.spawnPlantParticles(p.x, p.y, 'sparkle', 10);
+              this.audio.playDiscover();
+              this.addDiary(`¡Floreció nuestra ${p.species.name.toLowerCase()}! Qué alegría verla abrirse 🌸`, 'joy');
+            }
+          }
+
+          // Marchitamiento si health llega a 0
+          if (p.health <= 0) {
+            p.state = 'wilted';
+            p.causeOfDeath = p.water <= p.nutrients ? 'water' : 'nutrients';
+          }
+        }
+      }
+
+      stepVisuals(dt) {
+        this.visualTime += dt;
+        const b = this.bot;
+
+        // Ciclo de luz ambiental suave (una vuelta completa cada ~220 segundos)
+        if (this.lightMode === 'auto' && !this.paused) {
+          this.dayClock = (this.dayClock + dt * 0.0045 * this.simSpeed) % 1;
+        }
+
+        // Parpadeo natural
+        b.blinkTimer -= dt;
+        if (b.blinkTimer <= 0) {
+          b.isBlinking = !b.isBlinking;
+          const base = b.emotion === 'somnoliento' ? 1.3 : 2.5;
+          b.blinkTimer = b.isBlinking ? 0.14 : base + Math.random() * 2.4;
+        }
+
+        // Bostezo tierno cuando está en pausa observando
+        if (b.state === 'waiting') {
+          b.yawnTimer -= dt;
+          if (b.yawnTimer <= 0) b.yawnTimer = 6.5 + Math.random() * 5;
+          const inYawn = b.yawnTimer < 1.1;
+          b.yawnAmount = lerp(b.yawnAmount, inYawn ? Math.sin((1 - b.yawnTimer / 1.1) * Math.PI) : 0, Math.min(1, dt * 10));
+        } else {
+          b.yawnAmount = lerp(b.yawnAmount, 0, Math.min(1, dt * 10));
+        }
+
+        // Seguimiento ocular hacia el cursor cuando está en pausa
+        let tLookX = 0, tLookY = 0, tHeadTilt = 0;
+        if (b.state === 'waiting' && this.mouseScreen.inside) {
+          const pos = this.gridToIso(b.vx + 0.5, b.vy + 0.5);
+          const dx = (this.mouseScreen.x - pos.x) / 140;
+          const dy = (this.mouseScreen.y - (pos.y - 24)) / 120;
+          tLookX = Math.max(-2.6, Math.min(2.6, dx * 2.4));
+          tLookY = Math.max(-1.8, Math.min(1.8, dy * 1.6));
+          tHeadTilt = Math.max(-0.12, Math.min(0.12, dx * 0.1));
+        } else if (b.emotion === 'triste') {
+          tLookY = 1.4;
+          tHeadTilt = -0.1;
+        } else if (b.emotion === 'pensando') {
+          tLookX = Math.sin(this.visualTime * 3) * 1.6;
+          tLookY = -0.8;
+          tHeadTilt = 0.08;
+        }
+
+        b.lookX = lerp(b.lookX, tLookX, Math.min(1, dt * 8));
+        b.lookY = lerp(b.lookY, tLookY, Math.min(1, dt * 8));
+        b.headTilt = lerp(b.headTilt, tHeadTilt, Math.min(1, dt * 7));
+
+        // Partículas y burbujas
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= dt * 0.85;
+          if (p.life <= 0) this.particles.splice(i, 1);
+        }
+        for (let i = this.bubbles.length - 1; i >= 0; i--) {
+          const bu = this.bubbles[i];
+          bu.y += bu.vy * dt;
+          bu.life -= dt * 0.75;
+          if (bu.life <= 0) this.bubbles.splice(i, 1);
+        }
+
+        if (this.popoverTimer > 0) {
+          this.popoverTimer -= dt;
+          if (this.popoverTimer <= 0) this.selectedPlantId = null;
+        }
+      }
+
+      stepSimulation(dt) {
+        const b = this.bot;
+        if (this.paused) {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          if (b.state !== 'waiting' && b.state !== 'petted') {
+            b.state = 'waiting';
+            if (b.emotionTimer <= 0) b.emotion = 'observando';
+          }
+          this.audio.updateMotorHum(0, 0);
+          return;
+        }
+
+        this.simTime += dt;
+        this.stepPlants(dt);
+
+        if (b.emotionTimer > 0) {
+          b.emotionTimer -= dt;
+          if (b.emotionTimer <= 0 && b.state !== 'charging' && b.state !== 'grieving') {
+            b.emotion = b.battery < 28 ? 'somnoliento' : 'curioso';
+          }
+        }
+
+        b.pitchTilt = lerp(b.pitchTilt, 0, Math.min(1, dt * 8));
+
+        if (b.state === 'moving') {
+          if (b.path.length === 0) {
+            b.linearSpeed = 0;
+            b.angularSpeed = 0;
+            this.completeCurrentTask();
+            return;
+          }
+          const next = b.path[0];
+          const dx = next.x - b.vx;
+          const dy = next.y - b.vy;
+          const dist = Math.hypot(dx, dy);
+
+          // Determinar dirección deseada
+          const stepDir = DIRS.findIndex(d => d.dx === Math.sign(next.x - b.gx) && d.dy === Math.sign(next.y - b.gy));
+          if (stepDir !== -1) b.dir = stepDir;
+          const targetAngle = b.dir * (Math.PI / 2);
+          const angleDiff = shortestAngleDiff(b.vAngle, targetAngle);
+
+          // Si necesita girar primero, tracción diferencial en su eje
+          if (Math.abs(angleDiff) > 0.14) {
+            b.linearSpeed = 0;
+            const turnRate = 5.2;
+            const sign = Math.sign(angleDiff);
+            b.vAngle += sign * Math.min(Math.abs(angleDiff), turnRate * dt);
+            b.angularSpeed = sign * turnRate;
+            b.leftTreadPos = (b.leftTreadPos + sign * dt * 16 + 100) % 10;
+            b.rightTreadPos = (b.rightTreadPos - sign * dt * 16 + 100) % 10;
+          } else {
+            b.vAngle = targetAngle;
+            b.angularSpeed = 0;
+            const speed = 1.9; // Rodaje sereno y continuo
+            if (dist <= speed * dt + 0.02) {
+              b.vx = next.x;
+              b.vy = next.y;
+              b.gx = next.x;
+              b.gy = next.y;
+              b.path.shift();
+              b.battery = Math.max(0, b.battery - 0.55);
+              this.revealAround(b.gx, b.gy, 2.55);
+              if (b.path.length === 0) {
+                b.linearSpeed = 0;
+                b.pitchTilt = -0.06;
+                this.completeCurrentTask();
+              }
+            } else {
+              b.vx += (dx / dist) * speed * dt;
+              b.vy += (dy / dist) * speed * dt;
+              b.linearSpeed = speed;
+              b.leftTreadPos = (b.leftTreadPos + speed * dt * 13 + 100) % 10;
+              b.rightTreadPos = (b.rightTreadPos + speed * dt * 13 + 100) % 10;
+            }
+          }
+          b.armAngle = lerp(b.armAngle, b.carrying ? -0.25 : 0.04, Math.min(1, dt * 8));
+        } else if (b.state === 'acting') {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          const targetAngle = b.dir * (Math.PI / 2);
+          b.vAngle += shortestAngleDiff(b.vAngle, targetAngle) * Math.min(1, dt * 10);
+          b.stateTimer -= dt;
+          b.armAngle = -0.58 * Math.sin(Math.max(0, b.stateTimer) * 4.5);
+          if (b.stateTimer <= 0) {
+            b.state = 'idle';
+            b.armAngle = 0;
+            b.idleWait = 0.2;
+          }
+        } else if (b.state === 'grieving') {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          b.armAngle = lerp(b.armAngle, 0.28, Math.min(1, dt * 4));
+          b.stateTimer -= dt;
+          if (b.stateTimer <= 0) {
+            // Fin del duelo: registrar lección fuerte, limpiar maceta y volver con resiliencia
+            const task = b.currentTask;
+            const idx = task ? this.plants.findIndex(p => p.id === task.plantId) : -1;
+            if (idx !== -1) {
+              const dead = this.plants[idx];
+              this.mind.lessonsTotal++;
+              if (dead.causeOfDeath === 'nutrients') {
+                this.mind.sabeAbono = Math.min(100, this.mind.sabeAbono + 26);
+              } else {
+                this.mind.sabeAgua = Math.min(100, this.mind.sabeAgua + 26);
+              }
+              this.mind.confianza = Math.max(20, this.mind.confianza - 14);
+              if (this.plants.length > 1) {
+                this.mind.maxPlants = Math.max(1, this.mind.maxPlants - 1);
+              }
+              this.plants.splice(idx, 1);
+            }
+            b.currentTask = null;
+            b.emotion = 'resiliente';
+            b.emotionTimer = 2.4;
+            b.state = 'idle';
+            b.idleWait = 0.4;
+            this.addDiary('Guardé esta lección en mi memoria. Voy a cuidar mejor la próxima vida 🌱', 'normal');
+          }
+        } else if (b.state === 'charging') {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          b.battery = Math.min(100, b.battery + dt * 14);
+          b.emotion = b.battery > 70 ? 'cargando' : 'durmiendo';
+          if (b.emotion === 'durmiendo' && Math.random() < dt * 1.1) {
+            this.spawnBubble('zZz', '#6c7a96');
+          }
+          if (b.battery >= 96) {
+            b.state = 'idle';
+            b.emotion = 'feliz';
+            b.emotionTimer = 1.6;
+            this.addDiary('¡Energía lista! Vuelvo a revisar cómo están mis plantitas ⚡', 'joy');
+            this.audio.playSoftChirp();
+          }
+        } else if (b.state === 'petted') {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          b.stateTimer -= dt;
+          b.armAngle = Math.sin(this.visualTime * 14) * 0.35 - 0.25;
+          if (b.stateTimer <= 0) {
+            b.state = 'idle';
+            b.armAngle = 0;
+          }
+        } else {
+          b.linearSpeed = 0;
+          b.angularSpeed = 0;
+          b.armAngle = lerp(b.armAngle, b.carrying ? -0.22 : 0, Math.min(1, dt * 6));
+          b.idleWait -= dt;
+          if (b.idleWait <= 0) {
+            this.decideNextTask();
+          }
+        }
+
+        this.audio.updateMotorHum(b.linearSpeed, b.angularSpeed);
+      }
+
+      // ------------------------------------------------------------------------
+      // PALETA DINÁMICA DEL CICLO DE LUZ AMBIENTAL
+      // ------------------------------------------------------------------------
+      getLighting() {
+        let phase = this.dayClock;
+        if (this.lightMode === 'day') phase = 0.28;
+        else if (this.lightMode === 'sunset') phase = 0.62;
+        else if (this.lightMode === 'night') phase = 0.88;
+
+        // 0..0.35 mañana->mediodía, 0.35..0.68 mediodía->tarde, 0.68..0.85 tarde->noche, 0.85..1 noche->mañana
+        let night = 0, sunset = 0, label = '🌤️ Mañana suave';
+        if (phase < 0.22) {
+          label = '🌤️ Mañana suave';
+        } else if (phase < 0.48) {
+          label = '☀️ Mediodía luminoso';
+        } else if (phase < 0.72) {
+          sunset = Math.sin(((phase - 0.48) / 0.24) * Math.PI);
+          label = '🌇 Tarde dorada';
+        } else {
+          night = phase < 0.82 ? (phase - 0.72) / 0.1 : (phase > 0.94 ? (1 - phase) / 0.06 : 1);
+          label = '🌙 Noche acogedora';
+        }
+        return { night, sunset, label };
+      }
+
+      // ------------------------------------------------------------------------
+      // RENDERIZADO ISOMÉTRICO 2.5D
+      // ------------------------------------------------------------------------
+      drawTileDiamond(ctx, gx, gy, fill, stroke = null) {
+        const top = this.gridToIso(gx, gy);
+        const right = this.gridToIso(gx + 1, gy);
+        const bottom = this.gridToIso(gx + 1, gy + 1);
+        const left = this.gridToIso(gx, gy + 1);
+        ctx.beginPath();
+        ctx.moveTo(top.x, top.y);
+        ctx.lineTo(right.x, right.y);
+        ctx.lineTo(bottom.x, bottom.y);
+        ctx.lineTo(left.x, left.y);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+
+      drawDeskAndWalls(ctx, light) {
+        const N = this.gridSize;
+        const thickness = 18;
+        const wallH = 44;
+
+        // Fondo detrás del escritorio
+        const bgTop = lerpColor(lerpColor('#fffdf8', '#fce7cf', light.sunset), '#1a2338', light.night);
+        const bgBot = lerpColor(lerpColor('#f2e6d5', '#f2cfa9', light.sunset), '#24314d', light.night);
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, this.height);
+        bgGrad.addColorStop(0, bgTop);
+        bgGrad.addColorStop(1, bgBot);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        const p0 = this.gridToIso(0, 0);
+        const p1 = this.gridToIso(N, 0);
+        const p2 = this.gridToIso(N, N);
+        const p3 = this.gridToIso(0, N);
+
+        // Sombra suave debajo del tablero
+        ctx.fillStyle = light.night > 0.5 ? 'rgba(8, 12, 22, 0.45)' : 'rgba(80, 60, 42, 0.13)';
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y + thickness + 12);
+        ctx.lineTo(p1.x, p1.y + thickness + 12);
+        ctx.lineTo(p2.x, p2.y + thickness + 16);
+        ctx.lineTo(p3.x, p3.y + thickness + 12);
+        ctx.closePath();
+        ctx.fill();
+
+        // Paredes traseras acogedoras
+        const wallL = lerpColor(lerpColor('#f1e5d3', '#ebd2b7', light.sunset), '#2b364d', light.night);
+        const wallR = lerpColor(lerpColor('#e8d9c3', '#e0c4a6', light.sunset), '#232d42', light.night);
+
+        ctx.fillStyle = wallL;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.lineTo(p3.x, p3.y - wallH);
+        ctx.lineTo(p0.x, p0.y - wallH);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = wallR;
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.lineTo(p1.x, p1.y - wallH);
+        ctx.lineTo(p0.x, p0.y - wallH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ventanita acogedora en la pared derecha que refleja la luz del día
+        const wA = this.gridToIso(3.2, 0);
+        const wB = this.gridToIso(5.6, 0);
+        const winColor = lerpColor(lerpColor('#dff2fa', '#ffd49e', light.sunset), '#152038', light.night);
+        ctx.fillStyle = winColor;
+        ctx.beginPath();
+        ctx.moveTo(wA.x, wA.y - 10);
+        ctx.lineTo(wB.x, wB.y - 10);
+        ctx.lineTo(wB.x, wB.y - 34);
+        ctx.lineTo(wA.x, wA.y - 34);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = lerpColor('#cbb599', '#3d4c6b', light.night);
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Baldosas de madera cálida
+        const tileA = lerpColor(lerpColor('#f3e5cf', '#edd4b6', light.sunset), '#2d374c', light.night);
+        const tileB = lerpColor(lerpColor('#ecdac0', '#e5c8a6', light.sunset), '#283145', light.night);
+        const tileStroke = light.night > 0.5 ? 'rgba(90, 110, 145, 0.25)' : 'rgba(182, 150, 115, 0.25)';
+
+        for (let y = 0; y < N; y++) {
+          for (let x = 0; x < N; x++) {
+            this.drawTileDiamond(ctx, x, y, (x + y) % 2 === 0 ? tileA : tileB, tileStroke);
+            if (this.showXray) {
+              if (!this.explored[y][x]) {
+                this.drawTileDiamond(ctx, x, y, light.night > 0.5 ? 'rgba(12, 16, 28, 0.34)' : 'rgba(90, 82, 74, 0.11)');
+              } else {
+                this.drawTileDiamond(ctx, x, y, 'rgba(75, 227, 196, 0.08)');
+              }
+            }
+          }
+        }
+
+        if (this.hoverTile) {
+          this.drawTileDiamond(ctx, this.hoverTile.x, this.hoverTile.y, 'rgba(255,255,255,0.28)', '#4be3c4');
+        }
+
+        // Grosor frontal 3D del escritorio
+        ctx.fillStyle = lerpColor('#d3b896', '#1e2636', light.night);
+        ctx.beginPath();
+        ctx.moveTo(p3.x, p3.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p2.x, p2.y + thickness);
+        ctx.lineTo(p3.x, p3.y + thickness);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = lerpColor('#c2a17b', '#171d2b', light.night);
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p2.x, p2.y + thickness);
+        ctx.lineTo(p1.x, p1.y + thickness);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      drawStation(ctx, key, light) {
+        const st = this.stations[key];
+        const c = this.gridToIso(st.x + 0.5, st.y + 0.5);
+        const s = this.tileW * 0.3;
+
+        ctx.save();
+        if (key === 'dock') {
+          const pulse = 0.55 + 0.45 * Math.sin(this.visualTime * 3.2);
+          ctx.fillStyle = '#2c303a';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, s * 1.15, s * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#474d5d';
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          ctx.fillStyle = '#393e4b';
+          drawRoundedRect(ctx, c.x - 11, c.y - 16, 22, 13, 5);
+          ctx.fill();
+
+          ctx.shadowColor = '#5ef2d6';
+          ctx.shadowBlur = 8 + light.night * 10;
+          ctx.fillStyle = `rgba(94, 242, 214, ${0.5 + 0.5 * pulse})`;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y - 10, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (key === 'water') {
+          // Fuente / cuenco zen de cerámica con agua celeste animada
+          ctx.fillStyle = 'rgba(40,32,26,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y + 3, s * 1.15, s * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#e8dfd1';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - 4, s * 1.1, s * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#c8baa6';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#73c6eb';
+          ctx.shadowColor = '#73c6eb';
+          ctx.shadowBlur = light.night * 10;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - 5, s * 0.85, s * 0.44, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Onda suave en el agua
+          const r = ((this.visualTime * 0.5) % 1) * s * 0.7;
+          ctx.strokeStyle = `rgba(255,255,255,${0.65 * (1 - r / (s * 0.7))})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - 5, r, r * 0.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (key === 'fert') {
+          // Frasco de abono orgánico en terracota/madera
+          ctx.fillStyle = 'rgba(40,32,26,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y + 3, s * 0.95, s * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#c97b59';
+          drawRoundedRect(ctx, c.x - s * 0.68, c.y - s * 1.25, s * 1.36, s * 1.25, 7);
+          ctx.fill();
+          ctx.fillStyle = '#6d4c3d';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - s * 1.2, s * 0.58, s * 0.25, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Hojita grabada
+          ctx.fillStyle = '#99d19c';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - s * 0.55, 5, 3, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (key === 'seeds') {
+          // Cuenco de madera con semillas doradas
+          ctx.fillStyle = 'rgba(40,32,26,0.16)';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y + 3, s * 1.0, s * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#b9885a';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - 4, s * 0.95, s * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#8f623c';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y - 5, s * 0.72, s * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f5cb5c';
+          for (let i = -2; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.ellipse(c.x + i * 3.8, c.y - 6 + (i % 2) * 2, 2.8, 1.8, 0.3 * i, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Etiqueta discreta en modo Rayos X si ya la descubrió
+        const flagMap = { dock: 'knowsDock', water: 'knowsWater', fert: 'knowsFert', seeds: 'knowsSeeds' };
+        if (this.showXray && this.mind[flagMap[key]]) {
+          ctx.shadowBlur = 0;
+          ctx.font = '700 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = light.night > 0.5 ? 'rgba(235, 245, 255, 0.85)' : 'rgba(65, 58, 52, 0.78)';
+          ctx.fillText(st.label, c.x, c.y - s * 1.55);
+        }
+        ctx.restore();
+      }
+
+      drawZenStone(ctx, gx, gy) {
+        const c = this.gridToIso(gx + 0.5, gy + 0.5);
+        const s = this.tileW * 0.24;
+        ctx.save();
+        ctx.fillStyle = 'rgba(40,35,30,0.16)';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y + 2, s * 1.05, s * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#9aa0a6';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y - 4, s * 0.95, s * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#b4b9be';
+        ctx.beginPath();
+        ctx.ellipse(c.x - 1, c.y - 11, s * 0.62, s * 0.36, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawPlant(ctx, p) {
+        const c = this.gridToIso(p.x + 0.5, p.y + 0.5);
+        const s = this.tileW * 0.27;
+        const sway = p.state === 'alive' ? Math.sin(this.visualTime * 2 + p.id) * 1.8 : 0;
+
+        ctx.save();
+        // Sombra
+        ctx.fillStyle = 'rgba(45, 36, 28, 0.18)';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y + 2, s * 0.95, s * 0.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Maceta de terracota
+        ctx.fillStyle = '#d47a5e';
+        ctx.beginPath();
+        ctx.moveTo(c.x - s * 0.65, c.y - s * 0.95);
+        ctx.lineTo(c.x + s * 0.65, c.y - s * 0.95);
+        ctx.lineTo(c.x + s * 0.45, c.y);
+        ctx.lineTo(c.x - s * 0.45, c.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Borde superior de maceta
+        ctx.fillStyle = '#e08b6f';
+        drawRoundedRect(ctx, c.x - s * 0.72, c.y - s * 1.12, s * 1.44, s * 0.26, 4);
+        ctx.fill();
+
+        // Tierra (más oscura si húmeda, más clara si seca)
+        ctx.fillStyle = p.water > 30 ? '#5c4033' : '#9c7e65';
+        ctx.beginPath();
+        ctx.ellipse(c.x, c.y - s * 1.0, s * 0.55, s * 0.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const stemX = c.x;
+        const stemY = c.y - s * 1.05;
+
+        if (p.state === 'wilted') {
+          // Marchita: tallito caído color sepia
+          ctx.strokeStyle = '#8b7355';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(stemX, stemY);
+          ctx.quadraticCurveTo(stemX + 8, stemY - 10, stemX + 13, stemY - 2);
+          ctx.stroke();
+          ctx.fillStyle = '#a38968';
+          ctx.beginPath();
+          ctx.ellipse(stemX + 13, stemY - 1, 5, 2.5, 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (p.stage === 0) {
+          // Semilla asomando
+          ctx.fillStyle = '#d8b46c';
+          ctx.beginPath();
+          ctx.ellipse(stemX, stemY - 2, 3.5, 2.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const leafColor = p.health < 55 ? '#9ab074' : '#58a86b';
+          const h = 10 + p.stage * 7;
+          ctx.strokeStyle = leafColor;
+          ctx.lineWidth = 2.8;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(stemX, stemY);
+          ctx.quadraticCurveTo(stemX + sway * 0.5, stemY - h * 0.5, stemX + sway, stemY - h);
+          ctx.stroke();
+
+          // Hojitas
+          ctx.fillStyle = leafColor;
+          const droop = p.water < 22 ? 0.5 : -0.35;
+          ctx.beginPath();
+          ctx.ellipse(stemX - 6 + sway * 0.4, stemY - h * 0.5, 6.5, 3.2, droop, 0, Math.PI * 2);
+          ctx.ellipse(stemX + 6 + sway * 0.4, stemY - h * 0.6, 6.5, 3.2, -droop, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (p.stage >= 3) {
+            // Capullo o Flor abierta
+            const fx = stemX + sway;
+            const fy = stemY - h - 2;
+            const petR = p.stage === 4 ? 5.2 : 3.2;
+            ctx.fillStyle = p.species.petal;
+            for (let a = 0; a < 5; a++) {
+              const ang = (a / 5) * Math.PI * 2 + this.visualTime * 0.2;
+              ctx.beginPath();
+              ctx.arc(fx + Math.cos(ang) * petR, fy + Math.sin(ang) * petR, petR * 0.72, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = p.species.center;
+            ctx.beginPath();
+            ctx.arc(fx, fy, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Ícono flotante muy discreto si necesita agua o abono
+          if (p.water < 22 || p.nutrients < 18) {
+            const bob = Math.sin(this.visualTime * 3.5) * 2.5;
+            ctx.font = '12px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(p.water < 22 ? '💧' : '🌿', stemX, stemY - h - 14 + bob);
+          }
+        }
+        ctx.restore();
+      }
+
+      drawTread(ctx, x, y, w, h, phase) {
+        ctx.save();
+        ctx.fillStyle = '#202229';
+        drawRoundedRect(ctx, x, y, w, h, h / 2);
+        ctx.fill();
+        ctx.strokeStyle = '#3a3e4a';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        ctx.fillStyle = '#575c6d';
+        const step = 6;
+        const offset = ((phase % step) + step) % step;
+        for (let tx = x + 3 + offset; tx < x + w - 4; tx += step) {
+          ctx.fillRect(tx, y + 1.2, 2.2, h - 2.4);
+        }
+        ctx.fillStyle = '#d58e57';
+        ctx.beginPath();
+        ctx.arc(x + h * 0.65, y + h * 0.5, 2.5, 0, Math.PI * 2);
+        ctx.arc(x + w - h * 0.65, y + h * 0.5, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      drawVectorcito(ctx) {
+        const b = this.bot;
+        const c = this.gridToIso(b.vx + 0.5, b.vy + 0.5);
+        const scale = this.tileW / 58;
+        const breath = b.state === 'charging' ? Math.sin(this.visualTime * 2.3) * 1.0 : 0;
+
+        const dx = Math.cos(b.vAngle);
+        const dy = Math.sin(b.vAngle);
+        const isoLookX = (dx - dy) * 0.75;
+        const isoLookY = (dx + dy) * 0.42;
+
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.scale(scale, scale);
+
+        // Sombra pegada al suelo (z = 0)
+        ctx.fillStyle = 'rgba(42, 35, 28, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 2.5, 22, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dos orugas con tracción diferencial
+        this.drawTread(ctx, -20, -14, 38, 8.5, b.leftTreadPos);
+        this.drawTread(ctx, -18, -7.5, 38, 9, b.rightTreadPos);
+
+        // Chasis superior
+        ctx.save();
+        ctx.translate(0, -10 + breath);
+        ctx.rotate(b.pitchTilt * (isoLookX >= 0 ? 1 : -1));
+
+        ctx.fillStyle = '#454854';
+        drawRoundedRect(ctx, -17, -13, 34, 15, 7);
+        ctx.fill();
+
+        // Bracito elevador + objeto visible (agua / abono / semilla)
+        ctx.save();
+        ctx.translate(isoLookX * 12, -4 + isoLookY * 5);
+        ctx.rotate(b.armAngle);
+        ctx.strokeStyle = '#686d7d';
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(isoLookX * 12, 5 + isoLookY * 4);
+        ctx.stroke();
+
+        const tipX = isoLookX * 12;
+        const tipY = 5 + isoLookY * 4;
+        ctx.fillStyle = '#e0a977';
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (b.carrying === 'water') {
+          ctx.fillStyle = '#6ecff6';
+          ctx.shadowColor = '#6ecff6';
+          ctx.shadowBlur = 6;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY - 4, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.carrying === 'fert') {
+          ctx.fillStyle = '#d58e57';
+          ctx.beginPath();
+          ctx.arc(tipX, tipY - 4, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (b.carrying === 'seed') {
+          ctx.fillStyle = '#f5cb5c';
+          ctx.shadowColor = '#f5cb5c';
+          ctx.shadowBlur = 5;
+          ctx.beginPath();
+          ctx.ellipse(tipX, tipY - 4, 4.4, 2.8, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Cabeza grande redondeada
+        ctx.save();
+        ctx.translate(0, -20);
+        ctx.rotate(b.headTilt);
+
+        ctx.fillStyle = '#363943';
+        drawRoundedRect(ctx, -19, -15, 38, 28, 12);
+        ctx.fill();
+
+        ctx.fillStyle = '#d58e57';
+        drawRoundedRect(ctx, -8, -16.5, 16, 3.2, 1.6);
+        ctx.fill();
+
+        const vx = -13 + isoLookX * 4.2;
+        const vy = -10 + isoLookY * 2.8;
+        ctx.fillStyle = '#12151d';
+        drawRoundedRect(ctx, vx, vy, 26, 19, 7);
+        ctx.fill();
+
+        renderVectorcitoFace(ctx, vx + 13, vy + 9.5, 0.94, {
+          emotion: b.emotion,
+          isBlinking: b.isBlinking,
+          lookX: b.lookX * 0.6 + isoLookX * 1.2,
+          lookY: b.lookY * 0.6 + isoLookY * 0.8,
+          time: this.visualTime,
+          yawnAmount: b.yawnAmount
+        });
+
+        ctx.restore();
+        ctx.restore();
+        ctx.restore();
+      }
+
+      renderLiveIPS() {
+        const ctx = this.ipsCtx;
+        const w = this.ipsW;
+        const h = this.ipsH;
+        const b = this.bot;
+        ctx.clearRect(0, 0, w, h);
+
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.45, 6, w * 0.5, h * 0.5, w * 0.65);
+        grad.addColorStop(0, '#1c222e');
+        grad.addColorStop(1, '#0e1118');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.52);
+        ctx.rotate(b.headTilt * 0.9);
+        renderVectorcitoFace(ctx, 0, 0, 2.45, {
+          emotion: b.emotion,
+          isBlinking: b.isBlinking,
+          lookX: b.lookX * 1.1,
+          lookY: b.lookY * 1.1,
+          time: this.visualTime,
+          yawnAmount: b.yawnAmount
+        });
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w * 0.52, 0);
+        ctx.lineTo(w * 0.24, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      render() {
+        const ctx = this.ctx;
+        const light = this.getLighting();
+        document.getElementById('timeBadge').textContent = light.label;
+
+        ctx.clearRect(0, 0, this.width, this.height);
+        this.drawDeskAndWalls(ctx, light);
+
+        // Ruta A* en modo Rayos X
+        if (this.showXray && this.bot.path.length > 0 && !this.paused) {
+          ctx.save();
+          ctx.setLineDash([4, 5]);
+          ctx.strokeStyle = 'rgba(75, 227, 196, 0.65)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          const start = this.gridToIso(this.bot.vx + 0.5, this.bot.vy + 0.5);
+          ctx.moveTo(start.x, start.y - 4);
+          for (const pt of this.bot.path) {
+            const p = this.gridToIso(pt.x + 0.5, pt.y + 0.5);
+            ctx.lineTo(p.x, p.y - 4);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Ordenamiento por profundidad (gx + gy)
+        const drawables = [];
+        for (const k of Object.keys(this.stations)) {
+          const st = this.stations[k];
+          drawables.push({ depth: st.x + st.y - (k === 'dock' ? 0.4 : 0), draw: () => this.drawStation(ctx, k, light) });
+        }
+        for (const k of this.zenStones) {
+          const [x, y] = k.split(',').map(Number);
+          drawables.push({ depth: x + y, draw: () => this.drawZenStone(ctx, x, y) });
+        }
+        for (const p of this.plants) {
+          drawables.push({ depth: p.x + p.y + 0.04, draw: () => this.drawPlant(ctx, p) });
+        }
+        drawables.push({ depth: this.bot.vx + this.bot.vy + 0.12, draw: () => this.drawVectorcito(ctx) });
+
+        drawables.sort((a, b) => a.depth - b.depth);
+        for (const item of drawables) item.draw();
+
+        // Partículas
+        for (const p of this.particles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          if (p.type === 'heart') {
+            ctx.fillStyle = '#ff7fa3';
+            drawMiniHeart(ctx, p.x, p.y, p.size * 0.55);
+          } else if (p.type === 'water') {
+            ctx.fillStyle = '#6ecff6';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.type === 'fert') {
+            ctx.fillStyle = '#e0a96d';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = '#ffd166';
+            drawSparkleStar(ctx, p.x, p.y, p.size);
+          }
+          ctx.restore();
+        }
+
+        // Burbujas efímeras
+        for (const bu of this.bubbles) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, bu.life);
+          ctx.font = '800 14px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = bu.color;
+          ctx.fillText(bu.text, bu.x, bu.y);
+          ctx.restore();
+        }
+
+        // Luciérnagas cálidas en noche acogedora
+        if (light.night > 0.25) {
+          ctx.save();
+          for (const f of this.fireflies) {
+            const tw = 0.35 + 0.65 * Math.sin(this.visualTime * f.speed * 3 + f.phase);
+            const fx = (f.x + Math.sin(this.visualTime * 0.3 + f.phase) * 0.03) * this.width;
+            const fy = (f.y + Math.cos(this.visualTime * 0.4 + f.phase) * 0.025) * this.height;
+            ctx.globalAlpha = light.night * tw * 0.8;
+            ctx.fillStyle = '#ffe599';
+            ctx.shadowColor = '#ffe599';
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(fx, fy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        this.renderLiveIPS();
+        this.updatePlantPopover();
+      }
+
+      updatePlantPopover() {
+        const pop = document.getElementById('plantPopover');
+        const p = this.plants.find(pl => pl.id === this.selectedPlantId);
+        if (!p) {
+          pop.classList.add('hidden');
+          return;
+        }
+        const pos = this.gridToIso(p.x + 0.5, p.y + 0.5);
+        const left = Math.max(10, Math.min(this.width - 195, pos.x - 85));
+        const top = Math.max(10, pos.y - 128);
+        pop.style.left = `${left}px`;
+        pop.style.top = `${top}px`;
+        pop.classList.remove('hidden');
+
+        document.getElementById('popName').textContent = p.state === 'wilted' ? 'Plantita marchita' : p.species.name;
+        document.getElementById('popStage').textContent = p.state === 'wilted' ? 'Lección' : STAGE_NAMES[p.stage];
+        document.getElementById('popWater').style.width = `${Math.round(p.water)}%`;
+        document.getElementById('popNutr').style.width = `${Math.round(p.nutrients)}%`;
+        document.getElementById('popHealth').style.width = `${Math.round(p.health)}%`;
+        document.getElementById('popGrowth').style.width = `${Math.round(p.growth)}%`;
+      }
+
+      // ------------------------------------------------------------------------
+      // ACTUALIZACIÓN DEL PANEL COMPAÑERO
+      // ------------------------------------------------------------------------
+      updateUI() {
+        const b = this.bot;
+        const m = this.mind;
+
+        const emMap = {
+          curioso:     { label: 'Curioso', bg: '#e6faf5', color: '#137864', dot: '#4be3c4' },
+          feliz:       { label: 'Feliz ✨', bg: '#fff6e0', color: '#b06d14', dot: '#eab354' },
+          mimado:      { label: 'Mimado 💖', bg: '#ffeef4', color: '#bf3b6a', dot: '#eb85a4' },
+          aja:         { label: '¡Ajá! ✨', bg: '#e6faf5', color: '#137864', dot: '#4be3c4' },
+          cuidando:    { label: 'Cuidando 🌱', bg: '#eaf5ec', color: '#2f6b40', dot: '#6b9e78' },
+          pensando:    { label: 'Pensando', bg: '#f1eefc', color: '#5c4b99', dot: '#8c7ae6' },
+          preocupado:  { label: 'Preocupado', bg: '#fff3e3', color: '#b5601a', dot: '#eab354' },
+          triste:      { label: 'Triste 💧', bg: '#edf6fc', color: '#3b6f96', dot: '#79b8e6' },
+          resiliente:  { label: 'Resiliente 🌱', bg: '#eaf5ec', color: '#2f6b40', dot: '#6b9e78' },
+          orgulloso:   { label: 'Orgulloso 🌸', bg: '#fff6e0', color: '#b06d14', dot: '#eab354' },
+          somnoliento: { label: 'Somnoliento', bg: '#fef5e7', color: '#a86518', dot: '#eab354' },
+          durmiendo:   { label: 'Durmiendo zZz', bg: '#eef0f6', color: '#535c70', dot: '#8d99ae' },
+          cargando:    { label: 'Cargando ⚡', bg: '#e6faf5', color: '#137864', dot: '#4be3c4' },
+          observando:  { label: 'Observando 👀', bg: '#f2f4f8', color: '#465066', dot: '#6c7a96' }
+        };
+        const em = emMap[b.emotion] || emMap.curioso;
+        const pill = document.getElementById('emotionPill');
+        pill.style.background = em.bg;
+        pill.style.color = em.color;
+        document.getElementById('emotionDot').style.background = em.dot;
+        document.getElementById('emotionLabel').textContent = em.label;
+
+        const carryText = b.carrying === 'water' ? '💧 Agua fresca'
+          : (b.carrying === 'fert' ? '🌿 Abono orgánico'
+          : (b.carrying === 'seed' ? '🌾 Semilla dorada' : 'Nada'));
+        document.getElementById('carryingBadge').textContent = carryText;
+
+        const bat = Math.round(b.battery);
+        document.getElementById('valBattery').textContent = `${bat}%`;
+        const barBat = document.getElementById('barBattery');
+        barBat.style.width = `${bat}%`;
+        barBat.style.background = bat < 28 ? '#e07a5f' : '#4be3c4';
+
+        const conf = Math.round(m.confianza);
+        document.getElementById('valConfidence').textContent = `${conf}%`;
+        document.getElementById('barConfidence').style.width = `${conf}%`;
+
+        document.getElementById('chipDock').classList.toggle('found', m.knowsDock);
+        document.getElementById('chipWater').classList.toggle('found', m.knowsWater);
+        document.getElementById('chipFert').classList.toggle('found', m.knowsFert);
+        document.getElementById('chipSeeds').classList.toggle('found', m.knowsSeeds);
+
+        document.getElementById('valKnowWater').textContent = `${Math.round(m.sabeAgua)}%`;
+        document.getElementById('barKnowWater').style.width = `${Math.round(m.sabeAgua)}%`;
+        document.getElementById('valKnowFert').textContent = `${Math.round(m.sabeAbono)}%`;
+        document.getElementById('barKnowFert').style.width = `${Math.round(m.sabeAbono)}%`;
+        document.getElementById('capBadge').textContent = `Capacidad: ${m.maxPlants} ${m.maxPlants === 1 ? 'planta' : 'plantas'}`;
+
+        document.getElementById('statActive').textContent = String(this.plants.filter(p => p.state === 'alive').length);
+        document.getElementById('statBlooms').textContent = String(m.bloomsTotal);
+        document.getElementById('statLessons').textContent = String(m.lessonsTotal);
+      }
+
+      // ------------------------------------------------------------------------
+      // BUCLE PRINCIPAL
+      // ------------------------------------------------------------------------
+      loop(now) {
+        const dt = Math.min(0.05, (now - this.lastFrame) / 1000);
+        this.lastFrame = now;
+
+        this.stepVisuals(dt);
+        const steps = this.paused ? 1 : this.simSpeed;
+        for (let i = 0; i < steps; i++) {
+          this.stepSimulation(dt);
+        }
+
+        this.render();
+        this.updateUI();
+        requestAnimationFrame(t => this.loop(t));
+      }
+    }
+
+    window.onload = function () {
+      new VectorcitoJardineroApp();
+    };
+  </script>
+</body>
+</html>
