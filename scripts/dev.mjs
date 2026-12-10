@@ -24,6 +24,29 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+
+  if (urlPath === '/sw.js') {
+    res.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8',
+      'Cache-Control': 'no-store'
+    });
+    res.end(`
+      self.addEventListener('install', () => self.skipWaiting());
+      self.addEventListener('activate', (event) => {
+        event.waitUntil((async () => {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+          await self.registration.unregister();
+          const clients = await self.clients.matchAll({ type: 'window' });
+          for (const client of clients) {
+            client.navigate(client.url);
+          }
+        })());
+      });
+    `);
+    return;
+  }
+
   const cleanRel = urlPath === '/' ? '/index.html' : urlPath;
 
   let candidate = path.join(ROOT, cleanRel);

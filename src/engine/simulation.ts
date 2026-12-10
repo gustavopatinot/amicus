@@ -119,7 +119,7 @@ export function createInitialGardenState(options: CreateGardenOptions = {}): Gar
     presence: createInitialPresence(nowMs, localHour),
     weather: {
       lightMode: 'real',
-      dayClock: 0.08,
+      dayClock: 0.24,
       rainEnabled: false,
       rainIntensity: 0
     },

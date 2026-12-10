@@ -10,14 +10,38 @@ export interface FaceRenderParams {
   yawnAmount: number;
 }
 
-export function lerpColor(hexA: string, hexB: string, t: number): string {
+function parseColorChannels(color: string): [number, number, number] {
+  const trimmed = color.trim();
+  if (trimmed.startsWith('#')) {
+    const hex = trimmed.slice(1);
+    const full =
+      hex.length === 3
+        ? hex
+            .split('')
+            .map((ch) => ch + ch)
+            .join('')
+        : hex;
+    const num = parseInt(full, 16);
+    if (Number.isFinite(num)) {
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+  }
+  const rgbMatch = trimmed.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if (rgbMatch) {
+    return [Number(rgbMatch[1]), Number(rgbMatch[2]), Number(rgbMatch[3])];
+  }
+  return [250, 240, 226];
+}
+
+export function lerpColor(colorA: string, colorB: string, t: number): string {
   const clamped = Math.max(0, Math.min(1, t));
-  const a = parseInt(hexA.slice(1), 16);
-  const b = parseInt(hexB.slice(1), 16);
-  const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, clamped));
-  const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, clamped));
-  const bl = Math.round(lerp(a & 255, b & 255, clamped));
-  return `rgb(${r},${g},${bl})`;
+  const [ar, ag, ab] = parseColorChannels(colorA);
+  const [br, bg, bb] = parseColorChannels(colorB);
+  const r = Math.round(lerp(ar, br, clamped));
+  const g = Math.round(lerp(ag, bg, clamped));
+  const b = Math.round(lerp(ab, bb, clamped));
+  const toHex = (n: number) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 }
 
 export function drawRoundedRect(

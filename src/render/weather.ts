@@ -3,30 +3,31 @@ import type { WeatherState } from '../engine/types.ts';
 export interface AmbientLighting {
   night: number;
   sunset: number;
+  daylight: number;
+  lampGlow: number;
   label: string;
 }
 
 /**
  * Convierte la hora real del dispositivo (`0..24` decimal) a fase del ciclo `0..1`
- * para que el escritorio refleje la luz real de la habitación de la persona:
- * - 06:00..11:30 -> Mañana suave (0.02..0.22)
- * - 11:30..17:00 -> Mediodía luminoso (0.22..0.48)
- * - 17:00..20:00 -> Atardecer dorado (0.48..0.72)
- * - 20:00..06:00 -> Noche acogedora (0.76..0.92)
+ * priorizando ambientes luminosos, cálidos y acogedores:
+ * - 06:00..11:30 -> Mañana luminosa (0.04..0.22)
+ * - 11:30..17:15 -> Día radiante (0.22..0.48)
+ * - 17:15..20:15 -> Tarde dorada (0.48..0.72)
+ * - 20:15..06:00 -> Velada cálida con lámpara encendida (0.85)
  */
 export function localHoursToDayPhase(decimalHour: number): number {
   const h = ((decimalHour % 24) + 24) % 24;
   if (h >= 6 && h < 11.5) {
-    return 0.02 + ((h - 6) / 5.5) * 0.2;
+    return 0.04 + ((h - 6) / 5.5) * 0.18;
   }
-  if (h >= 11.5 && h < 17) {
-    return 0.22 + ((h - 11.5) / 5.5) * 0.26;
+  if (h >= 11.5 && h < 17.25) {
+    return 0.22 + ((h - 11.5) / 5.75) * 0.26;
   }
-  if (h >= 17 && h < 20) {
-    return 0.48 + ((h - 17) / 3.0) * 0.24;
+  if (h >= 17.25 && h < 20.25) {
+    return 0.48 + ((h - 17.25) / 3.0) * 0.24;
   }
-  // Noche acogedora (20:00 a 06:00)
-  return 0.86;
+  return 0.85;
 }
 
 export function computeAmbientLighting(
@@ -40,19 +41,19 @@ export function computeAmbientLighting(
   } else if (weather.lightMode === 'day') {
     phase = 0.28;
   } else if (weather.lightMode === 'sunset') {
-    phase = 0.62;
+    phase = 0.60;
   } else if (weather.lightMode === 'night') {
-    phase = 0.88;
+    phase = 0.86;
   }
 
   let night = 0;
   let sunset = 0;
-  let label = '🌤️ Mañana suave';
+  let label = '🌤️ Mañana luminosa';
 
   if (phase < 0.22) {
-    label = '🌤️ Mañana suave';
+    label = '🌤️ Mañana luminosa';
   } else if (phase < 0.48) {
-    label = '☀️ Mediodía luminoso';
+    label = '☀️ Día radiante';
   } else if (phase < 0.72) {
     sunset = Math.sin(((phase - 0.48) / 0.24) * Math.PI);
     label = '🌇 Tarde dorada';
@@ -63,12 +64,15 @@ export function computeAmbientLighting(
         : phase > 0.94
           ? (1 - phase) / 0.06
           : 1;
-    label = '🌙 Noche acogedora';
+    label = '🏮 Velada cálida';
   }
+
+  const daylight = Math.max(0, 1 - night - sunset * 0.35);
+  const lampGlow = Math.min(1, night * 1.0 + sunset * 0.55);
 
   if (weather.rainIntensity > 0.15) {
     label = `${label} · 🌧️ Lluvia tenue`;
   }
 
-  return { night, sunset, label };
+  return { night, sunset, daylight, lampGlow, label };
 }

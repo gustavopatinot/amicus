@@ -7,6 +7,7 @@ import {
   reconcileAbsenceClock,
   registerPresenceArrival
 } from '../src/engine/index.ts';
+import { lerpColor } from '../src/render/face.ts';
 import { computeAmbientLighting, localHoursToDayPhase } from '../src/render/weather.ts';
 import { CalmWindowController } from '../src/ui/calm-mode.ts';
 import {
@@ -103,6 +104,12 @@ describe('Pruebas Éticas y de las 5 Dimensiones de Bienestar (tests/ethics.spec
     );
     expect(nightRain.night).toBe(1);
     expect(nightRain.label).toContain('Lluvia tenue');
+
+    // Regresión de paleta: interpolaciones anidadas de día producen crema luminoso, y en velada ámbar cálido
+    const dayBg = lerpColor(lerpColor('#fffef9', '#fff1db', 0), '#d5bfa8', 0);
+    const nightBg = lerpColor(lerpColor('#fffef9', '#fff1db', 0), '#d5bfa8', 1);
+    expect(dayBg).toBe('#fffef9');
+    expect(nightBg).toBe('#d5bfa8');
   });
 
   it('4. Ética y Puente exterior: sugerencias suaves libres de imperativos y culpa', () => {

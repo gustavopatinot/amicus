@@ -136,6 +136,57 @@ export class IsometricStageRenderer {
     }
   }
 
+  private drawCozyLamp(
+    ctx: CanvasRenderingContext2D,
+    light: AmbientLighting
+  ): void {
+    const base = this.gridToIso(0.15, 2.15);
+    const lx = base.x - 10;
+    const ly = base.y - 16;
+
+    ctx.save();
+    // Base circular de madera y latón sobre la moldura/esquina
+    ctx.fillStyle = '#b98552';
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 7.5, 4.0, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cuello curvo de latón cálido
+    ctx.strokeStyle = '#c88d55';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lx, ly - 1);
+    ctx.quadraticCurveTo(lx - 3, ly - 19, lx + 7, ly - 24);
+    ctx.stroke();
+
+    // Halo cálido de la bombilla cuando atardece o es velada
+    if (light.lampGlow > 0.05) {
+      const bulbGrad = ctx.createRadialGradient(lx + 9, ly - 18, 2, lx + 14, ly - 8, 56);
+      bulbGrad.addColorStop(0, `rgba(255, 240, 192, ${(0.72 * light.lampGlow).toFixed(3)})`);
+      bulbGrad.addColorStop(0.5, `rgba(255, 221, 154, ${(0.28 * light.lampGlow).toFixed(3)})`);
+      bulbGrad.addColorStop(1, 'rgba(255, 215, 145, 0)');
+      ctx.fillStyle = bulbGrad;
+      ctx.beginPath();
+      ctx.arc(lx + 12, ly - 10, 56, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Pantalla acampanada color crema/terracota suave
+    ctx.fillStyle = light.lampGlow > 0.2 ? '#ffeab8' : '#f2dfc7';
+    ctx.strokeStyle = '#d48b59';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(lx + 3, ly - 26);
+    ctx.lineTo(lx + 12, ly - 26);
+    ctx.lineTo(lx + 16, ly - 18);
+    ctx.lineTo(lx + 1, ly - 18);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
   private drawDeskAndWalls(
     ctx: CanvasRenderingContext2D,
     state: GardenState,
@@ -146,10 +197,19 @@ export class IsometricStageRenderer {
   ): void {
     const N = state.gridSize;
     const thickness = 18;
-    const wallH = 44;
+    const wallH = 46;
 
-    const bgTop = lerpColor(lerpColor('#fffdf8', '#fce7cf', light.sunset), '#1a2338', light.night);
-    const bgBot = lerpColor(lerpColor('#f2e6d5', '#f2cfa9', light.sunset), '#24314d', light.night);
+    // Fondo de habitación: de día crema radiante soleado; en velada ámbar-almendra cálido (nunca oscuro)
+    const bgTop = lerpColor(
+      lerpColor('#fffef9', '#fff1db', light.sunset),
+      '#d5bfa8',
+      light.night
+    );
+    const bgBot = lerpColor(
+      lerpColor('#f7ecdc', '#f7d8b2', light.sunset),
+      '#e7d0b5',
+      light.night
+    );
     const bgGrad = ctx.createLinearGradient(0, 0, 0, this.height);
     bgGrad.addColorStop(0, bgTop);
     bgGrad.addColorStop(1, bgBot);
@@ -161,7 +221,8 @@ export class IsometricStageRenderer {
     const p2 = this.gridToIso(N, N);
     const p3 = this.gridToIso(0, N);
 
-    ctx.fillStyle = light.night > 0.5 ? 'rgba(8, 12, 22, 0.45)' : 'rgba(80, 60, 42, 0.13)';
+    // Sombra suave y cálida bajo la mesa
+    ctx.fillStyle = light.night > 0.5 ? 'rgba(96, 72, 48, 0.16)' : 'rgba(92, 68, 46, 0.11)';
     ctx.beginPath();
     ctx.moveTo(p0.x, p0.y + thickness + 12);
     ctx.lineTo(p1.x, p1.y + thickness + 12);
@@ -170,8 +231,17 @@ export class IsometricStageRenderer {
     ctx.closePath();
     ctx.fill();
 
-    const wallL = lerpColor(lerpColor('#f1e5d3', '#ebd2b7', light.sunset), '#2b364d', light.night);
-    const wallR = lerpColor(lerpColor('#e8d9c3', '#e0c4a6', light.sunset), '#232d42', light.night);
+    // Paredes cálidas: marfil soleado de día y crema melocotón iluminado por lámpara en la noche
+    const wallL = lerpColor(
+      lerpColor('#fbf3e6', '#f8e2c6', light.sunset),
+      '#ebd5bc',
+      light.night
+    );
+    const wallR = lerpColor(
+      lerpColor('#f4e7d4', '#f0d5b5', light.sunset),
+      '#e0c7ab',
+      light.night
+    );
 
     ctx.fillStyle = wallL;
     ctx.beginPath();
@@ -191,41 +261,74 @@ export class IsometricStageRenderer {
     ctx.closePath();
     ctx.fill();
 
-    // Ventanita acogedora en la pared derecha (con lluvia tenue si está activa)
-    const wA = this.gridToIso(3.2, 0);
-    const wB = this.gridToIso(5.6, 0);
+    // Moldura superior de madera miel en las paredes
+    ctx.strokeStyle = lerpColor('#dfc5a4', '#c5a481', light.night);
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(p3.x, p3.y - wallH);
+    ctx.lineTo(p0.x, p0.y - wallH);
+    ctx.lineTo(p1.x, p1.y - wallH);
+    ctx.stroke();
+
+    // Ventanita acogedora: muestra el cielo celeste de día o el cielo nocturno sereno afuera
+    const wA = this.gridToIso(3.1, 0);
+    const wB = this.gridToIso(5.8, 0);
     const baseWinColor = lerpColor(
-      lerpColor('#dff2fa', '#ffd49e', light.sunset),
-      '#152038',
+      lerpColor('#cdeefc', '#ffd59e', light.sunset),
+      '#3f5582',
       light.night
     );
     const winColor =
       state.weather.rainIntensity > 0.05
-        ? lerpColor(baseWinColor, '#a9c7d9', state.weather.rainIntensity * 0.45)
+        ? lerpColor(baseWinColor, '#b5d0e0', state.weather.rainIntensity * 0.42)
         : baseWinColor;
 
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(wA.x, wA.y - 10);
-    ctx.lineTo(wB.x, wB.y - 10);
-    ctx.lineTo(wB.x, wB.y - 34);
-    ctx.lineTo(wA.x, wA.y - 34);
+    ctx.moveTo(wA.x, wA.y - 9);
+    ctx.lineTo(wB.x, wB.y - 9);
+    ctx.lineTo(wB.x, wB.y - 36);
+    ctx.lineTo(wA.x, wA.y - 36);
     ctx.closePath();
     ctx.fillStyle = winColor;
     ctx.fill();
+    ctx.clip();
+
+    // Sol radiante de día o lunita creciente cálida en la ventana nocturna
+    if (light.night > 0.45) {
+      const u = 0.68;
+      const moonX = wA.x + (wB.x - wA.x) * u;
+      const moonY = wA.y + (wB.y - wA.y) * u - 23;
+      ctx.fillStyle = `rgba(255, 243, 196, ${(0.94 * light.night).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, 5.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = winColor;
+      ctx.beginPath();
+      ctx.arc(moonX + 2.2, moonY - 1.2, 4.3, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      const u = 0.32;
+      const sunX = wA.x + (wB.x - wA.x) * u;
+      const sunY = wA.y + (wB.y - wA.y) * u - 23;
+      ctx.fillStyle =
+        light.sunset > 0.3 ? 'rgba(255, 236, 188, 0.92)' : 'rgba(255, 251, 214, 0.94)';
+      ctx.beginPath();
+      ctx.arc(sunX, sunY, 6.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     if (state.weather.rainIntensity > 0.03) {
-      ctx.clip();
       ctx.strokeStyle =
         light.night > 0.5
-          ? `rgba(180, 215, 255, ${(0.45 * state.weather.rainIntensity).toFixed(3)})`
-          : `rgba(110, 160, 195, ${(0.5 * state.weather.rainIntensity).toFixed(3)})`;
-      ctx.lineWidth = 1.2;
+          ? `rgba(215, 234, 255, ${(0.58 * state.weather.rainIntensity).toFixed(3)})`
+          : `rgba(100, 152, 190, ${(0.52 * state.weather.rainIntensity).toFixed(3)})`;
+      ctx.lineWidth = 1.25;
       for (const drop of this.rainDrops) {
         const prog = (drop.v + visualTime * drop.speed) % 1;
         const xBase = wA.x + (wB.x - wA.x) * drop.u;
         const yFloor = wA.y + (wB.y - wA.y) * drop.u;
-        const yTop = yFloor - 34 + prog * 24;
+        const yTop = yFloor - 35 + prog * 25;
         const yBot = yTop + drop.len * 22;
         ctx.beginPath();
         ctx.moveTo(xBase + 1.5, yTop);
@@ -235,44 +338,97 @@ export class IsometricStageRenderer {
     }
     ctx.restore();
 
-    ctx.beginPath();
-    ctx.moveTo(wA.x, wA.y - 10);
-    ctx.lineTo(wB.x, wB.y - 10);
-    ctx.lineTo(wB.x, wB.y - 34);
-    ctx.lineTo(wA.x, wA.y - 34);
-    ctx.closePath();
-    ctx.strokeStyle = lerpColor('#cbb599', '#3d4c6b', light.night);
+    // Marco de madera de la ventana
+    ctx.strokeStyle = lerpColor('#cfa982', '#b58f69', light.night);
     ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(wA.x, wA.y - 9);
+    ctx.lineTo(wB.x, wB.y - 9);
+    ctx.lineTo(wB.x, wB.y - 36);
+    ctx.lineTo(wA.x, wA.y - 36);
+    ctx.closePath();
     ctx.stroke();
 
-    const tileA = lerpColor(lerpColor('#f3e5cf', '#edd4b6', light.sunset), '#2d374c', light.night);
-    const tileB = lerpColor(lerpColor('#ecdac0', '#e5c8a6', light.sunset), '#283145', light.night);
+    // Baldosas de madera: abedul claro luminoso de día y miel dorada cálida en la noche
+    const tileA = lerpColor(
+      lerpColor('#fcf3e6', '#f9e5c8', light.sunset),
+      '#efd9be',
+      light.night
+    );
+    const tileB = lerpColor(
+      lerpColor('#f5e6d0', '#f2d8b6', light.sunset),
+      '#e5ccae',
+      light.night
+    );
     const tileStroke =
-      light.night > 0.5 ? 'rgba(90, 110, 145, 0.25)' : 'rgba(182, 150, 115, 0.25)';
+      light.night > 0.5 ? 'rgba(172, 136, 98, 0.28)' : 'rgba(186, 152, 114, 0.24)';
 
     for (let y = 0; y < N; y++) {
       for (let x = 0; x < N; x++) {
         this.drawTileDiamond(ctx, x, y, (x + y) % 2 === 0 ? tileA : tileB, tileStroke);
         if (showXray) {
           if (!state.explored[y]?.[x]) {
-            this.drawTileDiamond(
-              ctx,
-              x,
-              y,
-              light.night > 0.5 ? 'rgba(12, 16, 28, 0.34)' : 'rgba(90, 82, 74, 0.11)'
-            );
+            this.drawTileDiamond(ctx, x, y, 'rgba(152, 130, 104, 0.08)');
           } else {
-            this.drawTileDiamond(ctx, x, y, 'rgba(75, 227, 196, 0.08)');
+            this.drawTileDiamond(ctx, x, y, 'rgba(75, 227, 196, 0.09)');
           }
         }
       }
     }
 
-    if (hoverTile) {
-      this.drawTileDiamond(ctx, hoverTile.x, hoverTile.y, 'rgba(255,255,255,0.28)', '#4be3c4');
+    // Haz suave de sol desde la ventana durante mañana / día / tarde
+    const sunStrength = Math.max(light.daylight * 0.26, light.sunset * 0.32) * (1 - state.weather.rainIntensity * 0.6);
+    if (sunStrength > 0.03) {
+      const s0 = this.gridToIso(3.1, 0);
+      const s1 = this.gridToIso(5.8, 0);
+      const s2 = this.gridToIso(6.6, 5.2);
+      const s3 = this.gridToIso(3.4, 5.2);
+      const sunGrad = ctx.createLinearGradient(s0.x, s0.y, s2.x, s2.y);
+      const tint = light.sunset > 0.3 ? '255, 224, 172' : '255, 252, 236';
+      sunGrad.addColorStop(0, `rgba(${tint}, ${sunStrength.toFixed(3)})`);
+      sunGrad.addColorStop(1, `rgba(${tint}, 0)`);
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.moveTo(s0.x, s0.y);
+      ctx.lineTo(s1.x, s1.y);
+      ctx.lineTo(s2.x, s2.y);
+      ctx.lineTo(s3.x, s3.y);
+      ctx.closePath();
+      ctx.fill();
     }
 
-    ctx.fillStyle = lerpColor('#d3b896', '#1e2636', light.night);
+    // Manto cálido de luz ámbar sobre el tablero en Tarde dorada y Velada cálida
+    if (light.lampGlow > 0.05) {
+      const lampCenter = this.gridToIso(3.2, 3.6);
+      const boardGlow = ctx.createRadialGradient(
+        lampCenter.x - this.tileW * 0.8,
+        lampCenter.y - this.tileH * 0.6,
+        12,
+        lampCenter.x,
+        lampCenter.y,
+        this.tileW * 5.6
+      );
+      boardGlow.addColorStop(0, `rgba(255, 235, 190, ${(0.36 * light.lampGlow).toFixed(3)})`);
+      boardGlow.addColorStop(0.6, `rgba(255, 224, 168, ${(0.16 * light.lampGlow).toFixed(3)})`);
+      boardGlow.addColorStop(1, 'rgba(255, 220, 165, 0)');
+      ctx.fillStyle = boardGlow;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Lámpara cálida de abrigo en el rincón izquierdo
+    this.drawCozyLamp(ctx, light);
+
+    if (hoverTile) {
+      this.drawTileDiamond(ctx, hoverTile.x, hoverTile.y, 'rgba(255,255,255,0.34)', '#4be3c4');
+    }
+
+    ctx.fillStyle = lerpColor('#d8be9c', '#a98e71', light.night);
     ctx.beginPath();
     ctx.moveTo(p3.x, p3.y);
     ctx.lineTo(p2.x, p2.y);
@@ -281,7 +437,7 @@ export class IsometricStageRenderer {
     ctx.closePath();
     ctx.fill();
 
-    ctx.fillStyle = lerpColor('#c2a17b', '#171d2b', light.night);
+    ctx.fillStyle = lerpColor('#c7a782', '#967b5f', light.night);
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.lineTo(p2.x, p2.y);
@@ -556,6 +712,208 @@ export class IsometricStageRenderer {
     ctx.restore();
   }
 
+  private drawTibiArmLimb(
+    ctx: CanvasRenderingContext2D,
+    sx: number,
+    sy: number,
+    wx: number,
+    wy: number,
+    archLift: number,
+    isFront: boolean
+  ): void {
+    const cx = (sx + wx) * 0.52;
+    const cy = Math.min(sy, wy) - archLift;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Cápsula exterior oscura del bracito articulado
+    ctx.strokeStyle = isFront ? '#252831' : '#1f222a';
+    ctx.lineWidth = isFront ? 5.6 : 4.6;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(cx, cy, wx, wy);
+    ctx.stroke();
+
+    // Relleno grafito satinado estilo Tibi
+    ctx.strokeStyle = isFront ? '#54596a' : '#404452';
+    ctx.lineWidth = isFront ? 3.5 : 2.8;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(cx, cy, wx, wy);
+    ctx.stroke();
+
+    if (isFront) {
+      // Bisel superior suave de luz
+      ctx.strokeStyle = 'rgba(255, 245, 232, 0.28)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - 0.8);
+      ctx.quadraticCurveTo(cx, cy - 0.8, wx, wy - 0.6);
+      ctx.stroke();
+
+      // Medallón de hombro en cobre cálido (articulación principal de Tibi)
+      ctx.fillStyle = '#262932';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#d58e57';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 3.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#f6cca2';
+      ctx.beginPath();
+      ctx.arc(sx - 0.9, sy - 0.9, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#262932';
+      ctx.beginPath();
+      ctx.arc(sx, sy, 1.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Remache de codo en cobre suave
+      const ex = 0.25 * sx + 0.5 * cx + 0.25 * wx;
+      const ey = 0.25 * sy + 0.5 * cy + 0.25 * wy;
+      ctx.fillStyle = '#d58e57';
+      ctx.beginPath();
+      ctx.arc(ex, ey, 1.55, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Manita redondeada de cobre en el extremo
+    ctx.fillStyle = isFront ? '#d58e57' : '#b77746';
+    ctx.beginPath();
+    ctx.arc(wx, wy, isFront ? 2.6 : 2.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  private drawTibiCradleAndSupply(
+    ctx: CanvasRenderingContext2D,
+    cradleX: number,
+    cradleY: number,
+    carrying: GardenState['bot']['carrying'],
+    isoLookX: number
+  ): void {
+    ctx.save();
+    ctx.translate(cradleX, cradleY);
+
+    // Bandejita-cuna curva de grafito y cobre («manitas de abrigo» de Tibi)
+    ctx.fillStyle = 'rgba(30, 26, 22, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, 3.2, 8.2, 3.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#2d303a';
+    ctx.strokeStyle = '#d58e57';
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.ellipse(0, 0.8, 8.0, 4.1, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Interior acolchado oscuro de la cuna
+    ctx.fillStyle = '#1e2129';
+    ctx.beginPath();
+    ctx.ellipse(0, 0.5, 5.8, 2.7, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Suministro acunado con ternura dentro de las manitas de Tibi
+    if (carrying === 'water') {
+      // Cuenquito cerámico con agua fresca brillante
+      ctx.fillStyle = '#f3ebe0';
+      ctx.strokeStyle = '#c8b8a4';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.arc(0, -1.8, 5.1, 0, Math.PI, false);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f7f1e8';
+      ctx.beginPath();
+      ctx.ellipse(0, -1.9, 5.1, 2.3, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.save();
+      ctx.fillStyle = '#58c7f2';
+      ctx.shadowColor = '#6ecff6';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.ellipse(0, -2.0, 4.0, 1.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(-1.4, -2.3, 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (carrying === 'fert') {
+      // Mini macetita de terracota con tierra orgánica y brotecito verde
+      ctx.fillStyle = '#d47a5e';
+      ctx.beginPath();
+      ctx.moveTo(-4.6, -4.4);
+      ctx.lineTo(4.6, -4.4);
+      ctx.lineTo(3.3, 0.4);
+      ctx.lineTo(-3.3, 0.4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#e49378';
+      drawRoundedRect(ctx, -5.1, -5.4, 10.2, 1.9, 1.0);
+      ctx.fill();
+
+      ctx.fillStyle = '#5c4033';
+      ctx.beginPath();
+      ctx.ellipse(0, -4.4, 3.8, 1.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#8ad690';
+      ctx.beginPath();
+      ctx.ellipse(-1.5, -6.3, 2.5, 1.2, -0.45, 0, Math.PI * 2);
+      ctx.ellipse(1.6, -6.1, 2.3, 1.1, 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (carrying === 'seed') {
+      // Semillita dorada luminosa sobre hojita salvia
+      ctx.fillStyle = '#6b9e78';
+      ctx.beginPath();
+      ctx.ellipse(0, -0.5, 4.8, 2.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.fillStyle = '#f6cb56';
+      ctx.shadowColor = '#f5cb5c';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.ellipse(0, -2.4, 4.2, 2.7, 0.18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#fff6c7';
+      ctx.beginPath();
+      ctx.ellipse(-1.1, -3.1, 1.5, 0.8, 0.18, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Borde frontal protector en cobre + lucecita menta de estado de Tibi
+    ctx.strokeStyle = '#ebb481';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0.8, 7.6, 0.15 * Math.PI, 0.85 * Math.PI);
+    ctx.stroke();
+
+    ctx.fillStyle = '#5ef2d6';
+    ctx.beginPath();
+    ctx.arc(isoLookX * 3.8, 3.8, 1.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   private drawTibi(
     ctx: CanvasRenderingContext2D,
     state: GardenState,
@@ -574,15 +932,38 @@ export class IsometricStageRenderer {
     const isoLookX = (dx - dy) * 0.75;
     const isoLookY = (dx + dy) * 0.42;
 
+    // Vector lateral perpendicular en proyección isométrica para que ambos bracitos abracen la cuna
+    const sideX = -isoLookY * 15.5;
+    const sideY = isoLookX * 5.2;
+
+    const reach = b.carrying ? 20.5 : 16.5;
+    const liftY = Math.sin(b.armAngle) * 10.5 + (b.carrying ? -1.8 : 0.8);
+    const cradleX = isoLookX * reach;
+    const cradleY = -1.2 + isoLookY * 8.5 + liftY;
+
+    const shA = { x: isoLookX * 2.2 - sideX, y: -6.8 - sideY };
+    const shB = { x: isoLookX * 2.2 + sideX, y: -6.8 + sideY };
+    const wrA = { x: cradleX - sideX * 0.62, y: cradleY - sideY * 0.56 };
+    const wrB = { x: cradleX + sideX * 0.62, y: cradleY + sideY * 0.56 };
+
+    const aIsFront = shA.y >= shB.y;
+    const backSh = aIsFront ? shB : shA;
+    const backWr = aIsFront ? wrB : wrA;
+    const frontSh = aIsFront ? shA : shB;
+    const frontWr = aIsFront ? wrA : wrB;
+    const facingViewer = isoLookY >= -0.05;
+
     ctx.save();
     ctx.translate(c.x, c.y);
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = 'rgba(42, 35, 28, 0.22)';
+    // Sombra suave en el escritorio
+    ctx.fillStyle = 'rgba(58, 46, 34, 0.19)';
     ctx.beginPath();
     ctx.ellipse(0, 2.5, 22, 11, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // Orugas diferenciales
     this.drawTread(ctx, -20, -14, 38, 8.5, b.leftTreadPos);
     this.drawTread(ctx, -18, -7.5, 38, 9, b.rightTreadPos);
 
@@ -590,50 +971,27 @@ export class IsometricStageRenderer {
     ctx.translate(0, -10 + breath);
     ctx.rotate(b.pitchTilt * (isoLookX >= 0 ? 1 : -1));
 
+    // 1. Bracito trasero (detrás del torso de Tibi para profundidad 3D real)
+    this.drawTibiArmLimb(ctx, backSh.x, backSh.y, backWr.x, backWr.y, 4.8, false);
+
+    // Si Tibi mira hacia la pared trasera, dibujar la cuna antes del torso/cabeza
+    if (!facingViewer) {
+      this.drawTibiCradleAndSupply(ctx, cradleX, cradleY, b.carrying, isoLookX);
+    }
+
+    // 2. Torso redondeado de Tibi con detalle cálido en cobre
     ctx.fillStyle = '#454854';
-    drawRoundedRect(ctx, -17, -13, 34, 15, 7);
+    drawRoundedRect(ctx, -17, -13, 34, 15, 7.5);
     ctx.fill();
 
-    ctx.save();
-    ctx.translate(isoLookX * 12, -4 + isoLookY * 5);
-    ctx.rotate(b.armAngle);
-    ctx.strokeStyle = '#686d7d';
-    ctx.lineWidth = 3.5;
-    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(213, 142, 87, 0.5)';
+    ctx.lineWidth = 1.3;
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(isoLookX * 12, 5 + isoLookY * 4);
+    ctx.moveTo(-10, -3.5);
+    ctx.lineTo(10, -3.5);
     ctx.stroke();
 
-    const tipX = isoLookX * 12;
-    const tipY = 5 + isoLookY * 4;
-    ctx.fillStyle = '#e0a977';
-    ctx.beginPath();
-    ctx.arc(tipX, tipY, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-
-    if (b.carrying === 'water') {
-      ctx.fillStyle = '#6ecff6';
-      ctx.shadowColor = '#6ecff6';
-      ctx.shadowBlur = 6;
-      ctx.beginPath();
-      ctx.arc(tipX, tipY - 4, 4.2, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (b.carrying === 'fert') {
-      ctx.fillStyle = '#d58e57';
-      ctx.beginPath();
-      ctx.arc(tipX, tipY - 4, 4.2, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (b.carrying === 'seed') {
-      ctx.fillStyle = '#f5cb5c';
-      ctx.shadowColor = '#f5cb5c';
-      ctx.shadowBlur = 5;
-      ctx.beginPath();
-      ctx.ellipse(tipX, tipY - 4, 4.4, 2.8, 0.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
+    // 3. Cabeza expresiva con visor IPS
     ctx.save();
     ctx.translate(0, -20);
     ctx.rotate(b.headTilt);
@@ -662,6 +1020,15 @@ export class IsometricStageRenderer {
     });
 
     ctx.restore();
+
+    // 4. Si Tibi mira hacia adelante, la cuna con su suministro queda visible al frente
+    if (facingViewer) {
+      this.drawTibiCradleAndSupply(ctx, cradleX, cradleY, b.carrying, isoLookX);
+    }
+
+    // 5. Bracito delantero con medallón de hombro en cobre sobre el costado cercano
+    this.drawTibiArmLimb(ctx, frontSh.x, frontSh.y, frontWr.x, frontWr.y, 5.2, true);
+
     ctx.restore();
     ctx.restore();
   }
