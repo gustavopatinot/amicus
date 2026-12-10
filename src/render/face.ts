@@ -86,10 +86,10 @@ export function drawSparkleStar(
 }
 
 /**
- * Renderiza las 14 expresiones faciales oficiales de Vectorcito en cualquier escala
+ * Renderiza las 14 expresiones faciales oficiales de Tibi en cualquier escala
  * (tanto en el chasis isométrico como en el Visor IPS frontal en vivo).
  */
-export function renderVectorcitoFace(
+export function renderTibiFace(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,

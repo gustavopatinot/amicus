@@ -1,4 +1,4 @@
-# Guía para Agentes — Amicus (`Vectorcito Jardinero`)
+# Guía para Agentes — Amicus (`Tibi · Jardinerito de abrigo`)
 
 Bienvenido al repositorio de **Amicus** (*«Un amigo que nos apoya»*). Antes de proponer o editar código, lee y respeta las tres reglas activas del proyecto y el contrato formal:
 

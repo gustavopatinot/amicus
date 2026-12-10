@@ -38,7 +38,7 @@ export function isFamiliarVisitHour(presence: PresenceMemory, localHour: number)
 
 /**
  * Registra el regreso de la persona al abrir la ventana, actualiza el histograma
- * horario con decaimiento exponencial suave y orienta a Vectorcito hacia el frente
+ * horario con decaimiento exponencial suave y orienta a Tibi hacia el frente
  * con un saludo sereno y libre de cualquier reproche.
  */
 export function registerPresenceArrival(

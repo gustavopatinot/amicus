@@ -1,6 +1,7 @@
 # Especificación de Contratos — Amicus (`docs/SPEC.md`)
 
 Versión del esquema de contrato: `1.0.0` (`SCHEMA_VERSION = 1`).
+Compañero protagonista: **Tibi · Jardinerito de abrigo** (*«para ti»* en latín, hermano de *Amicus*).
 
 Este documento define los contratos de datos, leyes físicas/biológicas, aprendizaje causal, Reloj Compasivo, memoria episódica e invariantes éticos que gobiernan `src/engine/` y sus adaptadores (`src/render/`, `src/audio/`, `src/storage/`, `src/ui/`).
 
@@ -10,12 +11,12 @@ Este documento define los contratos de datos, leyes físicas/biológicas, aprend
 
 - **Tablero isométrico:** Cuadrícula discreta de `10 × 10` baldosas (`x ∈ [0, 9]`, `y ∈ [0, 9]`).
 - **Estaciones fijas (`STATIONS`):**
-  - `dock`: `(0, 0)` — Base de carga (única estación transitable sobre la que Vectorcito puede posarse).
+  - `dock`: `(0, 0)` — Base de carga (única estación transitable sobre la que Tibi puede posarse).
   - `water`: `(8, 1)` — Fuente de agua fresca (no transitable; interacción ortogonal adyacente a distancia Manhattan `1`).
   - `fert`: `(1, 8)` — Abono orgánico (no transitable; interacción adyacente).
   - `seeds`: `(8, 8)` — Cuenco de semillas doradas (no transitable; interacción adyacente).
 - **Obstáculos dinámicos (`zenStones`):** Conjunto de coordenadas `"x,y"`.
-  - No pueden colocarse sobre estaciones, plantas, la baldosa actual de Vectorcito `(bot.gx, bot.gy)` ni la baldosa inmediata a la que está entrando (`bot.path[0]`).
+  - No pueden colocarse sobre estaciones, plantas, la baldosa actual de Tibi `(bot.gx, bot.gy)` ni la baldosa inmediata a la que está entrando (`bot.path[0]`).
   - Si se coloca una piedrita sobre cualquier nodo restante de `bot.path`, el motor **recalcula inmediatamente** la ruta activa o cancela limpiamente la tarea hacia `idle`.
   - La exploración busca siempre la **baldosa no explorada alcanzable** más cercana mediante BFS, evitando bloqueos si una esquina queda aislada por piedritas.
 
@@ -51,12 +52,12 @@ La selección de especie al sembrar utiliza `(nextPlantId - 1) % SPECIES.length`
 - Estrés hídrico/nutricional (`water < 18` o `nutrients < 15`):
   - `drain = (water < 10 ? 1.8 : (water < 18 ? 0.9 : 0)) + (nutrients < 10 ? 1.0 : (nutrients < 15 ? 0.4 : 0))`
   - `health = max(0, health - drain * dt)`
-  - Nota: en el prototipo original ambos términos sumaban un basal menor incluso cuando solo uno estaba bajo; mantenemos la tasa suave para que Vectorcito tenga margen amplio de rescate.
+  - Mantenemos una tasa suave para que Tibi tenga margen amplio de rescate autónomo.
 - Si `health <= 0` durante simulación activa en vivo (por ejemplo, novatez inicial o sequía voluntaria), `state` pasa a `'wilted'` con `causeOfDeath: 'water' | 'nutrients'`.
 
 ---
 
-## 3. Estados, Expresiones y Aprendizaje Causal de Vectorcito
+## 3. Estados, Expresiones y Aprendizaje Causal de Tibi
 
 ### 3.1 Las 14 expresiones oficiales (`Emotion`)
 `curioso` · `feliz` · `mimado` · `aja` · `cuidando` · `pensando` · `preocupado` · `triste` · `resiliente` · `orgulloso` · `somnoliento` · `durmiendo` · `cargando` · `observando`.
@@ -70,7 +71,7 @@ La selección de especie al sembrar utiliza `(nextPlantId - 1) % SPECIES.length`
   - `waterTrigger = 34 + (sabeAgua / 100) * 26` (`34 %` novato → `60 %` experto).
   - `fertTrigger = 30 + (sabeAbono / 100) * 24` (`30 %` novato → `54 %` experto).
 - Duda tierna de novato: probabilidad `max(0, (50 - sabeAgua) / 140)` de llevar abono cuando faltaba agua, reduciéndose a `0` cuando `sabeAgua >= 50`.
-- Duelo respetuoso (`5.0 s`): ante una planta marchita en sesión activa, Vectorcito la acompaña con expresión `triste`, aprende una lección profunda (`+26` en el recurso faltante, `lessonsTotal + 1`) y transiciona a `resiliente` para sembrar nueva vida cuando conoce las semillas.
+- Duelo respetuoso (`5.0 s`): ante una planta marchita en sesión activa, Tibi la acompaña con expresión `triste`, aprende una lección profunda (`+26` en el recurso faltante, `lessonsTotal + 1`) y transiciona a `resiliente` para sembrar nueva vida cuando conoce las semillas.
 - Capacidad progresiva del jardín (`maxPlants` de `1` a `5`) gobernada por el promedio `(sabeAgua + sabeAbono) / 2` y `confianza`.
 
 ---
@@ -80,16 +81,16 @@ La selección de especie al sembrar utiliza `(nextPlantId - 1) % SPECIES.length`
 Cuando la aplicación se reabre en `nowMs` tras un cierre guardado en `lastSavedAtMs` ($\Delta t = \max(0, \text{nowMs} - \text{lastSavedAtMs})$):
 
 1. **Micro-ausencia ($\Delta t \le 15\text{ min}$ / `900_000 ms`):**
-   - Se avanza la simulación autónoma en pasos discretos seguros (`dt = 0.5 s`), con red de seguridad compasiva: ninguna planta puede caer por debajo de `health = 35` durante tiempo no supervisado.
+   - Se avanza la simulación autónoma en pasos discretos seguros (`dt = 0.5 s`), con red de seguridad compasiva: ninguna planta puede caer por debajo de `health = 45` durante tiempo no supervisado.
 2. **Ausencia prolongada ($\Delta t > 15\text{ min}$ — horas, 72 h, 7 días, meses):**
    - Se activa **Modo Cuidador Silencioso** (*Latencia Suave*):
      - Todas las plantas vivas conservan o recuperan suavemente su bienestar:
        - `water = max(plant.water, 68)`
        - `nutrients = max(plant.nutrients, 64)`
-       - `health = max(plant.health, 88)`
-       - Crecimiento pausado/amortiguado (`+min(18, hoursAway * 1.2)` hasta `94` o floración suave sin perderse el momento).
+       - `health = max(plant.health, 84)`
+       - Crecimiento pausado/amortiguado (`+min(24, hoursAway * 1.1)` hasta `100` con floración celebrada sin perderse el recuerdo).
      - **Garantía dura:** `0` plantas mueren o se marchitan durante cualquier ausencia offline (`wiltedDuringAbsence === 0`).
-     - Batería de Vectorcito estabilizada en `>= 88 %` (descansó y cuidó el jardín a su ritmo).
+     - Batería de Tibi estabilizada en `>= 88 %` (descansó y cuidó el jardín a su ritmo).
      - Se añade **una única entrada serena y libre de culpa** en el Diario Silencioso celebrando el reencuentro tranquilo.
 
 ---
@@ -100,7 +101,7 @@ Cuando la aplicación se reabre en `nowMs` tras un cierre guardado en `lastSaved
 - `firstMetAtMs`: marca temporal del primer encuentro para calcular `dayNumber >= 1` (*«Día N»*).
 - `visitCount`: total de sesiones acompañadas.
 - `hourlyHistogram`: arreglo de 24 números (`0..23`, hora local) actualizado con decaimiento suave (`0.92 * prev + 1`) para reconocer la franja habitual de visita sin perfilado externo.
-- **Reacción de reencuentro:** al abrir el jardín tras `>= 30 min`, Vectorcito orienta su mirada hacia el frente (`dir = 1` / frontal cálido), adopta expresión `feliz` (o `cuidando` si reconoce horario habitual) y registra un recuerdo fechando el día (*«Día N: qué alegría tranquila volver a compartir el escritorio...»*).
+- **Reacción de reencuentro:** al abrir el jardín tras `>= 30 min`, Tibi orienta su mirada hacia el frente (`dir = 1` / frontal cálido), adopta expresión `feliz` y registra un recuerdo fechando el día (*«Día N: ...»*).
 
 ---
 
@@ -108,8 +109,8 @@ Cuando la aplicación se reabre en `nowMs` tras un cierre guardado en `lastSaved
 
 1. **Clima ambiental local:**
    - Modo `'real'` sincroniza luz (mañana, día, atardecer dorado, noche acogedora) con `Date.getHours()` local del usuario, además de los modos manuales `'auto' | 'day' | 'sunset' | 'night'`.
-   - Lluvia tenue en la ventana (`rainIntensity ∈ [0, 1]`): puede activarse suavemente de forma orgánica o a petición del usuario para acompañar con sonido cálido de lluvia filtrada.
+   - Lluvia tenue en la ventana (`rainIntensity ∈ [0, 1]`): acompaña con sonido cálido de lluvia filtrada.
 2. **Invariantes éticos verificables en tests automáticos:**
-   - Ausencias de `72 h`, `7 días` y `30 días` producen `0` muertes y `health >= 80` en todas las plantas vivas previas.
-   - Ningún mensaje generado por el motor o la memoria de presencia contiene términos culpabilizantes (`/abandon|culpa|reproch|racha|castig|olvida|solito por tu/i`).
+   - Ausencias de `72 h`, `7 días` y `30 días` producen `0` muertes y `health >= 84` en todas las plantas vivas previas.
+   - Ningún mensaje generado por el motor o la memoria de presencia contiene términos culpabilizantes (`/abandon|culpa|reproch|racha|castig|olvida|me dejaste/i`).
    - El código fuente no invoca `Notification.requestPermission` ni contiene contadores de racha punitiva.

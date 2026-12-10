@@ -118,7 +118,7 @@ export function reconcileAbsenceClock(
     }
   }
 
-  // Vectorcito también aprendió un poquito cuidando con calma y recargó su batería
+  // Tibi también aprendió un poquito cuidando con calma y recargó su batería
   state.mind.sabeAgua = Math.min(100, state.mind.sabeAgua + Math.min(8, Math.round(hoursAway * 0.4)));
   state.mind.sabeAbono = Math.min(100, state.mind.sabeAbono + Math.min(8, Math.round(hoursAway * 0.35)));
   updateGardenCapacity(state);

@@ -11,7 +11,7 @@ import {
   drawRoundedRect,
   drawSparkleStar,
   lerpColor,
-  renderVectorcitoFace
+  renderTibiFace
 } from './face.ts';
 import type { AmbientLighting } from './weather.ts';
 
@@ -556,7 +556,7 @@ export class IsometricStageRenderer {
     ctx.restore();
   }
 
-  private drawVectorcito(
+  private drawTibi(
     ctx: CanvasRenderingContext2D,
     state: GardenState,
     visualTime: number
@@ -652,7 +652,7 @@ export class IsometricStageRenderer {
     drawRoundedRect(ctx, vx, vy, 26, 19, 7);
     ctx.fill();
 
-    renderVectorcitoFace(ctx, vx + 13, vy + 9.5, 0.94, {
+    renderTibiFace(ctx, vx + 13, vy + 9.5, 0.94, {
       emotion: b.emotion,
       isBlinking: b.isBlinking,
       lookX: b.lookX * 0.6 + isoLookX * 1.2,
@@ -719,7 +719,7 @@ export class IsometricStageRenderer {
     }
     drawables.push({
       depth: state.bot.vx + state.bot.vy + 0.12,
-      draw: () => this.drawVectorcito(ctx, state, visualTime)
+      draw: () => this.drawTibi(ctx, state, visualTime)
     });
 
     drawables.sort((a, b) => a.depth - b.depth);

@@ -1,7 +1,7 @@
 /**
  * «Puente exterior»: gesto discreto, voluntario y no invasivo pensado para días difíciles.
  * Respeta `.agent/rules/wellbeing-ethics.md`:
- * - Reconoce con honestidad que Vectorcito es un pequeño robot digital y no reemplaza
+ * - Reconoce con honestidad que Tibi es un pequeño robot digital de abrigo y no reemplaza
  *   el cuidado ni el vínculo humano real.
  * - Sugiere micro-acciones físicas suaves sin tono imperativo.
  * - Permite anotar un contacto o línea de apoyo local guardada 100 % en el dispositivo.

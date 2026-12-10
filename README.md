@@ -1,8 +1,8 @@
-# Amicus · Vectorcito Jardinero
+# Amicus · Tibi, Jardinerito de abrigo
 
-> *«Un amigo que nos apoya»* — Compañero digital autónomo de escritorio con persistencia compasiva, memoria local de presencia y co-regulación sensorial.
+> **Amicus** (*«Un amigo que nos apoya»*) y **Tibi** (*«Para ti»* en latín) — Compañero digital autónomo de abrigo con persistencia compasiva, memoria local de presencia y co-regulación sensorial.
 
-**Amicus** es un pequeño robot jardinero sobre orugas que explora su escritorio isométrico, descubre estaciones de agua, abono orgánico y semillas, y aprende a cuidar la vida a su propio ritmo. Está diseñado con principios explícitos de bienestar psicológico para ofrecer compañía serena sin rachas punitivas, sin notificaciones invasivas y funcionando **100 % en el dispositivo** (cero cuentas, cero nube, cero telemetría).
+**Tibi** es un pequeño jardinerito robótico sobre orugas que explora su escritorio isométrico, descubre estaciones de agua, abono orgánico y semillas, y aprende a cuidar la vida a su propio ritmo. Nace dentro del proyecto **Amicus** con principios explícitos de bienestar psicológico para ofrecer compañía serena en momentos de soledad o cansancio: sin rachas punitivas, sin notificaciones invasivas y funcionando **100 % en el dispositivo** (cero cuentas, cero nube, cero telemetría).
 
 ---
 
@@ -21,8 +21,8 @@ amicus/
 ├── prototype/
 │   └── amicus_jardinero.html     # Referencia funcional viva original (inmutable)
 ├── public/
-│   ├── manifest.webmanifest      # Manifiesto PWA instalable
-│   ├── icon.svg                  # Ícono vectorial de Vectorcito
+│   ├── manifest.webmanifest      # Manifiesto PWA instalable («Tibi · Amicus»)
+│   ├── icon.svg                  # Ícono vectorial de Tibi
 │   └── sw.js                     # Service Worker offline-first
 ├── src/
 │   ├── main.ts                   # Raíz de composición
@@ -41,10 +41,10 @@ amicus/
 
 ## Las Cinco Dimensiones de Bienestar
 
-1. **Persistencia compasiva (`src/engine/clock.ts` + `src/storage/indexeddb.ts`):** El jardín persiste en IndexedDB ligado al reloj real con amortiguación de ausencia. Si no abres la app durante días o semanas, Amicus entra en **Modo Cuidador Silencioso** y mantiene las plantas sanas en latencia suave. Regresar siempre es un alivio, nunca un reproche.
-2. **Memoria de presencia (`src/engine/presence.ts`):** Memoria episódica 100 % local que reconoce tu franja horaria habitual, se gira hacia ti con calidez al volver y anota recuerdos fechados (*«Día N: ...»*) en su Diario Silencioso.
+1. **Persistencia compasiva (`src/engine/clock.ts` + `src/storage/indexeddb.ts`):** El jardín persiste en IndexedDB ligado al reloj real con amortiguación de ausencia. Si no abres la app durante días o semanas, Tibi entra en **Modo Cuidador Silencioso** y mantiene las plantas sanas en latencia suave. Regresar siempre es un alivio, nunca un reproche.
+2. **Memoria de presencia (`src/engine/presence.ts`):** Memoria episódica 100 % local que reconoce tu franja horaria habitual, hace que Tibi se gire hacia ti con calidez al volver y anota recuerdos fechados (*«Día N: ...»*) en su Diario Silencioso.
 3. **Co-regulación sensorial (`src/render/weather.ts` + `src/audio/cozy-audio.ts`):** Luz ambiental sincronizada con la hora local real de tu habitación, lluvia tenue opcional en la ventana, micro-pausas de respiración lenta (`~0.14 Hz`) y modo **«Solo observar»** que oculta paneles numéricos.
-4. **Ética y límites sanos (`.agent/rules/wellbeing-ethics.md` + `src/ui/outer-bridge.ts`):** Cero notificaciones push, cero rachas obligatorias y honestidad ontológica (compañero robótico digital, nunca simulación engañosa de persona humana). Incluye un gesto opcional y discreto (**«Puente exterior»**) con micro-acciones hacia el mundo físico y líneas públicas de apoyo.
+4. **Ética y límites sanos (`.agent/rules/wellbeing-ethics.md` + `src/ui/outer-bridge.ts`):** Cero notificaciones push, cero rachas obligatorias y honestidad ontológica (compañero robótico digital de abrigo, nunca simulación engañosa de persona humana). Incluye un gesto opcional y discreto (**«Puente exterior»**) con micro-acciones hacia el mundo físico y líneas públicas de apoyo.
 5. **Presencia de bajo consumo (`src/ui/calm-mode.ts` + PWA):** Instalable como PWA 100 % offline, con reducción automática de cuadros por segundo en reposo y suspensión limpia cuando la ventana pasa a segundo plano.
 
 ---

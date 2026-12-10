@@ -1,7 +1,7 @@
 {
-  "name": "Amicus · Vectorcito Jardinero",
-  "short_name": "Amicus",
-  "description": "Compañero digital autónomo con persistencia compasiva, memoria local y co-regulación sensorial.",
+  "name": "Amicus · Tibi, Jardinerito de abrigo",
+  "short_name": "Tibi · Amicus",
+  "description": "Jardinerito digital de abrigo («para ti») con persistencia compasiva, memoria local y co-regulación sensorial.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

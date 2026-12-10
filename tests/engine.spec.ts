@@ -85,7 +85,7 @@ describe('Motor puro de Amicus (src/engine)', () => {
     expect(found?.target).toEqual({ x: 9, y: 9 });
   });
 
-  it('descuenta emotionTimer suavemente durante la pausa tras acariciar a Vectorcito (caso borde #3)', () => {
+  it('descuenta emotionTimer suavemente durante la pausa tras acariciar a Tibi (caso borde #3)', () => {
     const state = createInitialGardenState({ seed: 11, nowMs: 1_700_000_000_000 });
     stepSimulation(state, 0.1, { paused: true });
     expect(state.bot.state).toBe('waiting');
@@ -128,7 +128,7 @@ describe('Motor puro de Amicus (src/engine)', () => {
 
     const initialWaterKnow = state.mind.sabeAgua;
 
-    // Simular tiempo suficiente para que se marchite, Vectorcito llegue, viva el duelo de 5s y siembre otra
+    // Simular tiempo suficiente para que se marchite, Tibi llegue, viva el duelo de 5s y siembre otra
     for (let i = 0; i < 450; i++) {
       stepSimulation(state, 0.1);
     }

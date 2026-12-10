@@ -1,5 +1,5 @@
 import type { BotState } from '../engine/types.ts';
-import { renderVectorcitoFace } from './face.ts';
+import { renderTibiFace } from './face.ts';
 
 export function renderLiveIPS(
   ctx: CanvasRenderingContext2D,
@@ -32,7 +32,7 @@ export function renderLiveIPS(
   ctx.save();
   ctx.translate(w * 0.5, h * 0.52);
   ctx.rotate(bot.headTilt * 0.9);
-  renderVectorcitoFace(ctx, 0, 0, 2.45, {
+  renderTibiFace(ctx, 0, 0, 2.45, {
     emotion: bot.emotion,
     isBlinking: bot.isBlinking,
     lookX: bot.lookX * 1.1,

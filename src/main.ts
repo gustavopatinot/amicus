@@ -336,7 +336,7 @@ class AmicusModularApp {
       if (hint) {
         hint.textContent = this.zenStoneMode
           ? 'Modo Piedrita Zen activo: toca una baldosa libre para poner o quitar una piedrita'
-          : 'Toca a Vectorcito para acariciarlo · Toca una planta para ver su salud · Tus plantas están a salvo si te ausentas';
+          : 'Toca a Tibi para acariciarlo · Toca una planta para ver su salud · Tus plantas están a salvo si te ausentas';
       }
     });
 

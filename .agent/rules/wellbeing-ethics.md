@@ -9,15 +9,15 @@ Amicus está diseñado para acompañar con ternura a personas que atraviesan mom
 
 ## 1. Persistencia Compasiva (Cero Culpa por Ausencia)
 - Si la persona no abre la aplicación durante horas, días, semanas o meses, **ninguna planta puede morir ni deteriorarse a estado crítico por esa ausencia**.
-- Pasado el umbral breve de presencia activa (`15 minutos`), el Reloj Compasivo (`src/engine/clock.ts`) activa el **Modo Cuidador Silencioso**: Vectorcito mantiene las plantas hidratadas, abonadas y sanas en latencia suave.
+- Pasado el umbral breve de presencia activa (`15 minutos`), el Reloj Compasivo (`src/engine/clock.ts`) activa el **Modo Cuidador Silencioso**: Tibi mantiene las plantas hidratadas, abonadas y sanas en latencia suave.
 - **PROHIBIDO** cualquier texto de reproche, lástima manipuladora o culpa al regresar (ej. *«me dejaste solo»*, *«te extrañé demasiado»*, *«tus plantas sufrieron porque no viniste»*, *«perdiste tu racha»*). Regresar a Amicus siempre debe sentirse como un alivio sereno.
 
 ## 2. Contrato Anti-Manipulación (Cero Patrones Oscuros)
 - **PROHIBIDO** solicitar permisos de notificaciones (`Notification.requestPermission`), emitir alertas intrusivas, implementar contadores de rachas diarias obligatorias (*streaks*), temporizadores FOMO, recompensas adictivas variables o bloqueos artificiales.
-- Todas las acciones humanas en el jardín son **gestos opcionales**. Vectorcito es autónomo y capaz de sostener su jardín aunque la persona solo desee mirar en silencio.
+- Todas las acciones humanas en el jardín son **gestos opcionales**. Tibi es autónomo y capaz de sostener su jardín aunque la persona solo desee mirar en silencio.
 
 ## 3. Honestidad Ontológica (Sin Antropomorfismo Engañoso)
-- Vectorcito se presenta siempre con honestidad como un **compañero digital autónomo** (pequeño robot jardinero sobre orugas), nunca como una persona humana, un terapeuta clínico ni un sustituto de vínculos humanos.
+- Tibi (*«para ti»*, jardinerito de abrigo) se presenta siempre con honestidad como un **compañero digital autónomo** (pequeño robot jardinero sobre orugas), nunca como una persona humana, un terapeuta clínico ni un sustituto de vínculos humanos.
 - El Diario Silencioso expresa observaciones breves, curiosas y botánicas en primera persona robótica/tierna, sin simular dependencia emocional hacia el usuario.
 
 ## 4. Privacidad Absoluta en el Dispositivo

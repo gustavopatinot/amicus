@@ -369,7 +369,7 @@ export function stepSimulation(
 }
 
 /**
- * Gesto opcional de acariciar o consolar a Vectorcito.
+ * Gesto opcional de acariciar o consolar a Tibi.
  */
 export function petOrConsoleBot(
   state: GardenState,
